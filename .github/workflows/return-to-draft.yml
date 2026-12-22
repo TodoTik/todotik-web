@@ -1,0 +1,75 @@
+name: Return to draft
+
+# A pull request whose check fails goes back to draft, with a comment naming the
+# failed jobs.  Pushes to a draft run no checks; marking it ready runs them.
+# Only a job that failed counts: a cancelled or timed-out one says nothing about
+# the change.  A public repository cannot call the estate's private reusable
+# workflow, so its rules are repeated here.
+#
+# `workflow_run` always runs the default branch's copy, and the job checks
+# nothing out, so no code from the pull request runs with the write permissions
+# below.
+on:
+  workflow_run:
+    workflows:
+      - Commit attribution
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  return-to-draft:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      checks: read # tells a timed-out step from a failed one
+      contents: write # returning a pull request to draft needs it
+      pull-requests: write
+    steps:
+      - name: Return the pull request to draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          # One line per failed job: its workflow and name, without the
+          # characters that would end the code span they are shown in, and its
+          # page.  Read before the loop, so that a call that fails stops here.
+          jobs=$(gh api --paginate "repos/${GH_REPO}/actions/runs/${RUN_ID}/jobs?filter=latest&per_page=100" \
+            --jq '.jobs[] | select(.conclusion == "failure") | "\(.id) - [`\("\(.workflow_name) / \(.name)" | gsub("[`\\[\\]\r\n]"; ""))`](\(.html_url))"')
+          failed=
+          while read -r id line; do
+            [ -n "${id}" ] || continue
+            # A job's id is its check run's.  One that also has a step which
+            # ended with an exit code failed, whatever else timed out.
+            timed_out=$(gh api "repos/${GH_REPO}/check-runs/${id}/annotations?per_page=100" \
+              --jq '[.[].message] | any(.[]; test("has timed out after [0-9]+ minutes")) and all(.[]; test("completed with exit code") | not)')
+            if [ "${timed_out}" = true ]; then
+              echo "Timed out, so not counted: ${line}"
+            else
+              failed+="${line}"$'\n'
+            fi
+          done <<<"${jobs}"
+          if [ -z "${failed}" ]; then
+            echo "No job failed: cancelled and timed-out jobs do not count."
+            exit 0
+          fi
+          newest=$(gh api "repos/${GH_REPO}/actions/workflows/${WORKFLOW_ID}/runs?event=pull_request&head_sha=${HEAD_SHA}&per_page=1" \
+            --jq '.workflow_runs[0] | "\(.id) \(.status)"')
+          if [ "${newest}" != "${RUN_ID} completed" ]; then
+            echo "A newer run decides: ${newest}"
+            exit 0
+          fi
+          gh api "repos/${GH_REPO}/commits/${HEAD_SHA}/pulls" \
+            --jq '.[] | select(.state == "open" and .draft == false and .head.sha == env.HEAD_SHA) | .number' |
+          while read -r number; do
+            gh pr comment "${number}" --body "Returned to draft: these checks failed on ${HEAD_SHA}.  Push the fix, which runs no checks, then mark the pull request ready again.
+
+          ${failed}"
+            gh pr ready "${number}" --undo
+          done

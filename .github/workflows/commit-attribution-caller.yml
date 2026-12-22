@@ -21,7 +21,8 @@ on:
     # `edited` re-checks the title and description when either is changed; the
     # default types do not fire on an edit, so a footer added after the first
     # green run would otherwise pass unseen.
-    types: [opened, synchronize, reopened, edited]
+    # `ready_for_review` runs the check when a draft is put forward; a draft runs none.
+    types: [opened, synchronize, reopened, edited, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
@@ -31,6 +32,7 @@ permissions:
 
 jobs:
   attribution:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

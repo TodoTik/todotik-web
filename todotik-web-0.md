@@ -1,11 +1,17 @@
 # Changelog: `todotik-web` v0
 
-## [Unreleased]
+## [0.1.1] - 2026-12-24
+
+### Changed
+
+- Deployment: Release tag `todotik-web-0.1.1`. No other configuration changes.
 
 ### Fixed
 
 - Cloudflare no longer puts its analytics script into the pages. The Content
   Security Policy blocked it already, so it never ran.
+
+Release: todotik-web-0.1.1
 
 ## [0.1.0] - 2026-12-24
 
@@ -30,5 +36,6 @@
 
 Release: todotik-web-0.1.0
 
-[Unreleased]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.1.0...HEAD
+[Unreleased]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.1.1...HEAD
+[0.1.1]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.1.0...todotik-web-0.1.1
 [0.1.0]: https://github.com/TodoTik/todotik-web/releases/tag/todotik-web-0.1.0

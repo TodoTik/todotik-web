@@ -1,5 +1,12 @@
 # Changelog: `todotik-web` v0
 
+## [Unreleased]
+
+### Fixed
+
+- Cloudflare no longer puts its analytics script into the pages. The Content
+  Security Policy blocked it already, so it never ran.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

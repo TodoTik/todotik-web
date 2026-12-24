@@ -2,3 +2,15 @@
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
+
+# no-transform keeps Cloudflare from putting its analytics script into the pages.
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/terms
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/use-restrictions
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/delete
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

@@ -21,6 +21,9 @@ Cloudflare serves the files `.assetsignore` names: the pages, which are the
 be added to `.assetsignore`. `_redirects` keeps the address `/abuse` of the
 earlier website, which now leads to `/use-restrictions`.
 
+`_headers` marks each page `no-transform`, because Cloudflare otherwise puts its
+analytics script into it. A new page needs the same line.
+
 `.well-known/security.txt` has an expiry date, which must be moved on before it
 passes.
 

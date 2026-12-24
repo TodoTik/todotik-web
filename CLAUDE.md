@@ -30,7 +30,7 @@ src/               # The Worker: the visitor's language, /open, which redirects 
 
 - **Hosting:** one global Cloudflare Worker with static files (`wrangler.toml`)
 - **Assets:** Large/binary assets served from `todotik-public` R2 bucket
-- **DNS:** todotik.com — currently in AWS Route53 (legacy); migration to Cloudflare DNS planned when retiring AWS stack
+- **DNS:** todotik.com is at Cloudflare; its records are in `todotik-infra`, `terraform/todotik-com.tf`
 - **Build step:** `npm run build`, which `npm run dev` and a deployment run themselves. `npm run lint` and `npm test` check the Worker and the pages
 - **Languages:** [`docs/localisation.md`](docs/localisation.md). Never write text into a template; link to the app through `/open`
 

@@ -1,5 +1,31 @@
 # Changelog: `todotik-web` v0
 
+## 0.1.2-0 [Unreleased]
+
+### Added
+
+- The site in the platform's 34 languages, each page at an address of its own,
+  such as `/fi/privacy`. The addresses without a language stay, and answer in
+  the visitor's own. Arabic, Hebrew and Persian read from right to left.
+- A working list of languages, which needs no script. A choice is kept for 30
+  days in the cookie `pref`, which is set only when a visitor makes one.
+- `/open` takes the visitor's language into the app: a choice as `locale`, and
+  the language of the page they were reading as the hint `ui_locales`.
+- `/open/eu` and `/open/net`, which name the region.
+- A page in the visitor's language for an address that is not found.
+
+### Changed
+
+- Dates, numbers and country names follow each language's own conventions
+  (CLDR). The policies' dates are written so in English too; their wording is
+  unchanged. A policy in another language says that it is a translation, and
+  links to the English.
+- The menu folds behind its button below 900 pixels of width, so that it stays
+  on one line in every language.
+- Deployment: Release tag `todotik-web-0.2.0`. No other configuration changes.
+
+Release: todotik-web-0.2.0
+
 ## [0.1.1] - 2026-12-24
 
 ### Changed

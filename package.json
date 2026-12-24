@@ -1,6 +1,6 @@
 {
   "name": "todotik-web",
-  "version": "0.2.5-0",
+  "version": "0.2.5",
   "private": true,
   "description": "TodoTik's public website, todotik.com: static pages and the /open redirect, served by one global Cloudflare Worker",
   "type": "module",

@@ -16,7 +16,9 @@ A release tag deploys it; a merge to `main` does not: [`docs/deployment.md`](doc
 
 ```
 index.html         # Landing page
-assets/landing/    # Its stylesheet and pictures
+*.html             # The other pages: the policies, and how to delete an account
+assets/landing/    # Its stylesheet, which every page uses, and pictures
+assets/legal/      # The stylesheet of the legal pages
 assets/mascot/     # Totodo
 src/               # The Worker: /open, which redirects to the visitor's regional site, and /health
 .assetsignore      # Which files are published

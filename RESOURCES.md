@@ -23,7 +23,7 @@ code compares one country code).
 | Resource | Model | Startup | Growth | Web scale |
 |---|---|---|---|---|
 | Static file requests | free, without limit | $0 | $0 | $0 |
-| Static file storage: 22 files, 0.42 MB | free | $0 | $0 | $0 |
+| Static file storage: 29 files, 0.48 MB | free | $0 | $0 | $0 |
 | Traffic out: 0.37 MB × *v* | free | 370 MB | 370 GB | 111 TB |
 | Worker requests | *r* × $0.30 per million | < $0.01 | $0.30 | $90 |
 | Processor time | *r* × 1 ms × $0.02 per million ms | < $0.01 | $0.02 | $6 |
@@ -32,7 +32,7 @@ code compares one country code).
 The costs leave out the account's included allowance, 10 million requests and
 30 million ms a month, because the platform's other Workers share it.
 
-**Limits.** 100,000 files a version and 25 MiB a file; the site has 22 files,
+**Limits.** 100,000 files a version and 25 MiB a file; the site has 29 files,
 the largest 0.22 MB.
 
 ## Non-production

@@ -1,0 +1,17 @@
+/* Legal pages: quiet prose, after landing.css (docs/design-language.md § Legal pages). */
+.legal { --h1: 2rem; --h2: 1.5rem; padding: 2rem 1.25rem var(--gap); }
+.legal h1 { line-height: 1.25; letter-spacing: -.015em; }
+.prose { max-inline-size: 65ch; margin-inline: auto; overflow-wrap: break-word; }
+.prose h2 { margin-block-start: 3rem; }
+.prose h3 { margin-block-start: 2rem; }
+.prose :is(p, ul, ol, dl) { margin-block: 1.25rem 0; }
+.prose :is(ul, ol) { padding-inline-start: 1.5rem; }
+.prose li + li { margin-block-start: .5rem; }
+.prose dt { font-weight: 600; }
+.prose dd { margin: 0 0 1rem; }
+.contents { margin-block-start: 2rem; padding-block: .5rem; border-block: 1px solid var(--border); }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents li + li { margin: 0; }
+.contents a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+@media (min-width: 640px) { .contents ul { columns: 2; column-gap: 2rem; } }
+@media print { .site-header, .site-footer nav, .contents, .skip { display: none; } .legal { padding: 0; } }

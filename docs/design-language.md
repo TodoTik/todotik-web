@@ -222,7 +222,7 @@ The About page is the one institutional surface where card patterns are
 permitted — sparingly, and only for layout grouping (team, milestones), not
 for interaction.
 
-### Legal pages (`/privacy`, `/terms`, `/cookies`, `/imprint`)
+### Legal pages (`/privacy`, `/terms`, `/use-restrictions`, `/delete`, `/cookies`, `/imprint`)
 
 Legal prose style:
 

@@ -1,5 +1,14 @@
 # Changelog: `todotik-web` v0
 
+## 0.2.3-0 [Unreleased]
+
+### Changed
+
+- The Finnish landing page says *tikata* for ticking a matter off.
+- Deployment: Release tag `todotik-web-0.2.3`. No other configuration changes.
+
+Release: todotik-web-0.2.3
+
 ## [0.2.2] - 2026-12-24
 
 ### Changed

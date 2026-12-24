@@ -15,8 +15,8 @@ earlier version is restored.
 ## What is published
 
 Cloudflare serves the files `.assetsignore` names: the pages, which are the
-`.html` files at the repository root, `assets/`, `favicon.ico` and
-`.well-known/`, with the headers in `_headers`. `privacy.html` answers at
+`.html` files at the repository root, `assets/`, the icons,
+`site.webmanifest` and `.well-known/`, with the headers in `_headers`. `privacy.html` answers at
 `/privacy`. Nothing else in the repository is published, and a new folder must
 be added to `.assetsignore`. `_redirects` keeps the address `/abuse` of the
 earlier website, which now leads to `/use-restrictions`.
@@ -24,7 +24,7 @@ earlier website, which now leads to `/use-restrictions`.
 `.well-known/security.txt` has an expiry date, which must be moved on before it
 passes.
 
-Cloudflare serves `/assets/` without running any code. The Worker's code, `src/`,
+Cloudflare serves `/assets/` and the icons without running any code. The Worker's code, `src/`,
 runs for every other address:
 
 - `www.todotik.com` leads to the same address at `todotik.com`.

@@ -1,5 +1,20 @@
 # Changelog: `todotik-web` v0
 
+## 0.2.4-0 [Unreleased]
+
+### Changed
+
+- Deployment: Release tag `todotik-web-0.2.4`. No other configuration changes.
+
+### Fixed
+
+- The English Terms of Service say "Your content must comply", where they said
+  "You content". The translations had the right meaning already.
+- The Hungarian Privacy Policy names a personal identifier in general, not
+  Hungary's own identification number.
+
+Release: todotik-web-0.2.4
+
 ## [0.2.3] - 2026-12-24
 
 ### Changed

@@ -134,7 +134,7 @@
   "privacy_retention_period": "Ne do t’i ruajmë të dhënat tuaja personale vetëm për aq kohë sa është e nevojshme për të përmbushur qëllimet për të cilat i kemi mbledhur, përfshirë përmbushjen e çdo kërkese ligjore, kontabël ose raportimi.",
   "privacy_rights_heading": "Të drejtat tuaja ligjore",
   "privacy_rights_list": "Në rrethana të caktuara, ju keni të drejta sipas ligjeve për mbrojtjen e të dhënave në lidhje me të dhënat tuaja personale, duke përfshirë të drejtën për të kërkuar akses, korrigjim, fshirje, kufizim, transferim, për të kundërshtuar përpunimin, për transferueshmërinë e të dhënave dhe (kur baza ligjore e përpunimit është pëlqimi) për të tërhequr pëlqimin.",
-  "privacy_rights_list__note": "'Transferueshmëri' is Law No. 124/2024's term for data portability; the platform's other modules have 'transportueshmëri'.",
+  "privacy_rights_list__note": "'Transferueshmëri' is Law No. 124/2024's term for data portability.",
   "privacy_scope_consent": "Duke përdorur shërbimet e TodoTik, ju merrni dijeni për këtë Politikë të privatësisë. Kur ligji kërkon pëlqimin tuaj për një qëllim të caktuar përpunimi, ne do ta kërkojmë veçmas dhe ju mund ta tërhiqni atë në çdo kohë. Për të gjitha veprimtaritë e tjera të përpunimit, ne mbështetemi në bazat ligjore të përcaktuara në seksionin {section}.",
   "privacy_scope_coverage": "Kjo politikë shtjellon trajtimin e të dhënave personale nga TodoTik gjatë ndërveprimeve tuaja me faqen tonë të internetit, si për shembull kur hapni një llogari, blini shërbime ose komunikoni me anëtarë të komunitetit në projekte dhe diskutime të ndryshme.",
   "privacy_scope_heading": "Fusha e zbatimit dhe pëlqimi",

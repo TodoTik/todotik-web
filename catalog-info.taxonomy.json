@@ -4,9 +4,9 @@
   "metrics": {
     "aiInstructionLines": {
       "files": [
-        {"lines": 65, "path": "CLAUDE.md"}
+        {"lines": 71, "path": "CLAUDE.md"}
       ],
-      "sum": 65
+      "sum": 71
     },
     "apiOperationCount": {
       "count": 0,
@@ -14,14 +14,29 @@
     },
     "codeLines": {
       "files": [
-        {"lines": 8, "path": ".claude/hooks/session-start.sh"}
+        {"lines": 8, "path": ".claude/hooks/session-start.sh"},
+        {"lines": 21, "path": "scripts/deploy.mjs"},
+        {"lines": 42, "path": "src/index.ts"},
+        {"lines": 16, "path": "src/open.ts"},
+        {"lines": 16, "path": "src/version.ts"},
+        {"lines": 66, "path": "test/index.test.ts"},
+        {"lines": 52, "path": "test/pages.test.ts"}
       ],
-      "sum": 8
+      "sum": 221
     },
     "configItems": {
+      "cloudflareWorkers": [
+        "wrangler.toml"
+      ],
       "githubActionsWorkflows": [
         ".github/workflows/claude.yml",
-        ".github/workflows/commit-attribution-caller.yml"
+        ".github/workflows/commit-attribution-caller.yml",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/return-to-draft.yml"
+      ],
+      "workerRoutes": [
+        "wrangler.toml: todotik.com/*",
+        "wrangler.toml: www.todotik.com/*"
       ]
     },
     "deliverableCount": {
@@ -34,12 +49,15 @@
     },
     "documentationLines": {
       "files": [
-        {"lines": 14, "path": "README.md"},
-        {"lines": 165, "path": "assets/brand/README.md"},
-        {"lines": 463, "path": "docs/design-language.md"},
-        {"lines": 222, "path": "docs/icon-rendering.md"}
+        {"lines": 10, "path": "README.md"},
+        {"lines": 58, "path": "RESOURCES.md"},
+        {"lines": 169, "path": "assets/brand/README.md"},
+        {"lines": 93, "path": "docs/deployment.md"},
+        {"lines": 480, "path": "docs/design-language.md"},
+        {"lines": 222, "path": "docs/icon-rendering.md"},
+        {"lines": 26, "path": "todotik-web-0.md"}
       ],
-      "sum": 864
+      "sum": 1058
     },
     "localeLines": {
       "files": [
@@ -61,14 +79,20 @@
       "sum": 0
     },
     "testCaseCount": {
-      "files": [],
-      "sum": 0
+      "files": [
+        {"cases": 7, "path": "test/index.test.ts"},
+        {"cases": 4, "path": "test/pages.test.ts"}
+      ],
+      "sum": 11
     },
     "testSuiteCount": {
-      "count": 0,
-      "values": []
+      "count": 2,
+      "values": [
+        "test/index.test.ts",
+        "test/pages.test.ts"
+      ]
     }
   },
-  "surveyedAt": "2026-10-28T23:14:34+00:00",
-  "surveyedCommit": "b6a4529"
+  "surveyedAt": "2026-12-24T04:21:38+00:00",
+  "surveyedCommit": "5aedef2"
 }

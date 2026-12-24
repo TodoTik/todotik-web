@@ -12,8 +12,8 @@ metadata:
     todotik.net/sovereign: none
     todotik.net/provenance: original
     # estate:survey — managed by the estate catalog tool, do not edit {{
-    todotik.net/surveyed-at: "2026-12-24T04:21:38+00:00"
-    todotik.net/surveyed-commit: "5aedef2"
+    todotik.net/surveyed-at: "2026-12-24T04:45:23+00:00"
+    todotik.net/surveyed-commit: "8c759e6"
     todotik.net/primary-language: "TypeScript"
     # }} estate:survey
 spec:
@@ -23,16 +23,16 @@ spec:
   # estate:metrics — managed by the estate catalog tool, do not edit {{
   todotik:
     metrics:
-      codeLines: 221
+      codeLines: 228
       requirementCount: 0
       requirementLines: 0
       designLines: 0
-      documentationLines: 1058
+      documentationLines: 1069
       aiInstructionLines: 71
       localeLines: 48
       deliverableCount: 0
       testSuiteCount: 2
-      testCaseCount: 11
+      testCaseCount: 12
       apiOperationCount: 0
       configItems:
         githubActionsWorkflows: 4

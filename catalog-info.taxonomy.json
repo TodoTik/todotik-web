@@ -20,9 +20,9 @@
         {"lines": 16, "path": "src/open.ts"},
         {"lines": 16, "path": "src/version.ts"},
         {"lines": 66, "path": "test/index.test.ts"},
-        {"lines": 52, "path": "test/pages.test.ts"}
+        {"lines": 59, "path": "test/pages.test.ts"}
       ],
-      "sum": 221
+      "sum": 228
     },
     "configItems": {
       "cloudflareWorkers": [
@@ -52,12 +52,12 @@
         {"lines": 10, "path": "README.md"},
         {"lines": 58, "path": "RESOURCES.md"},
         {"lines": 169, "path": "assets/brand/README.md"},
-        {"lines": 93, "path": "docs/deployment.md"},
+        {"lines": 96, "path": "docs/deployment.md"},
         {"lines": 480, "path": "docs/design-language.md"},
         {"lines": 222, "path": "docs/icon-rendering.md"},
-        {"lines": 26, "path": "todotik-web-0.md"}
+        {"lines": 34, "path": "todotik-web-0.md"}
       ],
-      "sum": 1058
+      "sum": 1069
     },
     "localeLines": {
       "files": [
@@ -81,9 +81,9 @@
     "testCaseCount": {
       "files": [
         {"cases": 7, "path": "test/index.test.ts"},
-        {"cases": 4, "path": "test/pages.test.ts"}
+        {"cases": 5, "path": "test/pages.test.ts"}
       ],
-      "sum": 11
+      "sum": 12
     },
     "testSuiteCount": {
       "count": 2,
@@ -93,6 +93,6 @@
       ]
     }
   },
-  "surveyedAt": "2026-12-24T04:21:38+00:00",
-  "surveyedCommit": "5aedef2"
+  "surveyedAt": "2026-12-24T04:45:23+00:00",
+  "surveyedCommit": "8c759e6"
 }

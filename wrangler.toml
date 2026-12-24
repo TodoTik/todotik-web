@@ -7,6 +7,12 @@ compatibility_date = "2026-05-01"
 workers_dev = false
 preview_urls = false
 
+# The two names' DNS records are todotik-infra's (terraform/todotik-com.tf).
+routes = [
+  { pattern = "todotik.com/*", zone_name = "todotik.com" },
+  { pattern = "www.todotik.com/*", zone_name = "todotik.com" },
+]
+
 # No request logs: they would hold visitors' addresses and countries, and
 # /open stores nothing about a visitor.
 [observability]
@@ -14,8 +20,9 @@ enabled = false
 
 # The site's files stand at the repository root; .assetsignore says which of
 # them are published, and _headers what they are served with.
+# The Worker runs before the pages, to lead www to todotik.com; the files of
+# /assets/ need no code, and are free of charge without it.
 [assets]
 directory = "."
-
-# No route yet: the DNS of todotik.com is not at Cloudflare, and a route needs it
-# to be.  It comes with that move (docs/deployment.md § Moving the domain).
+binding = "ASSETS"
+run_worker_first = ["/*", "!/assets/*"]

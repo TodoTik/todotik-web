@@ -11,4 +11,5 @@ Thumbs.db
 
 # Node and Wrangler
 node_modules/
+dist/
 .wrangler/

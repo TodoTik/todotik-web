@@ -15,13 +15,13 @@ A release tag deploys it; a merge to `main` does not: [`docs/deployment.md`](doc
 ## Key Files
 
 ```
-index.html         # Landing page
-*.html             # The other pages: the policies, and how to delete an account
+pages/             # Templates: the layout, the landing page, the policies, and how to delete an account
+locales/           # Every word of the site, a file for each language; English is the source
+scripts/build.ts   # Makes every page in every language, in dist/
 assets/landing/    # Its stylesheet, which every page uses, and pictures
 assets/legal/      # The stylesheet of the legal pages
 assets/mascot/     # Totodo
-src/               # The Worker: /open, which redirects to the visitor's regional site, and /health
-.assetsignore      # Which files are published
+src/               # The Worker: the visitor's language, /open, which redirects to their regional site, and /health
 ```
 
 ---
@@ -31,7 +31,8 @@ src/               # The Worker: /open, which redirects to the visitor's regiona
 - **Hosting:** one global Cloudflare Worker with static files (`wrangler.toml`)
 - **Assets:** Large/binary assets served from `todotik-public` R2 bucket
 - **DNS:** todotik.com — currently in AWS Route53 (legacy); migration to Cloudflare DNS planned when retiring AWS stack
-- **Build step:** None for the pages (static HTML and CSS). `npm run lint` and `npm test` check the Worker
+- **Build step:** `npm run build`, which `npm run dev` and a deployment run themselves. `npm run lint` and `npm test` check the Worker and the pages
+- **Languages:** [`docs/localisation.md`](docs/localisation.md). Never write text into a template; link to the app through `/open`
 
 ---
 
@@ -45,7 +46,7 @@ Full specification: [`docs/design-language.md`](docs/design-language.md)
 
 Key principles: quiet frame (single-column prose), legal prose style,
 restrained brand identity, no animation.  Same Inter font, same Tailwind
-base, same 24 locales and RTL support as the product app.
+base, same locales and RTL support as the product app.
 
 ## Sister Repos
 

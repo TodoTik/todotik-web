@@ -1,0 +1,109 @@
+<main id="main">
+  <section class="hero">
+    <img class="totodo" src="/assets/mascot/spread.webp" width="970" height="550" alt="{{home_hero_alt}}">
+    <h1>{{home_hero_heading}}</h1>
+    <p class="lead">{{home_description}}</p>
+    <p class="actions">
+      <a class="button" href="/open">{{open_todotik}}</a>
+      <a href="#tik">{{home_hero_how}}</a>
+    </p>
+  </section>
+
+  <section class="tik" id="tik" aria-labelledby="tik-h">
+    <div class="column">
+      <h2 id="tik-h">{{home_tik_heading}}</h2>
+      <p>{{home_tik_example}}</p>
+      <ol class="steps">
+        <li>
+          <img src="/assets/mascot/notice.webp" width="292" height="384" alt="">
+          <div>
+            <h3>{{home_step_notice}}</h3>
+            <p>{{home_step_notice_text}}</p>
+          </div>
+        </li>
+        <li>
+          <img src="/assets/mascot/raise.webp" width="352" height="346" alt="">
+          <div>
+            <h3>{{home_step_raise}}</h3>
+            <p>{{home_step_raise_text}}</p>
+          </div>
+        </li>
+        <li>
+          <img src="/assets/mascot/carry.webp" width="465" height="328" alt="">
+          <div>
+            <h3>{{home_step_refer}}</h3>
+            <p>{{home_step_refer_text}}</p>
+          </div>
+        </li>
+        <li>
+          <img src="/assets/mascot/tick.webp" width="412" height="352" alt="">
+          <div>
+            <h3>{{home_step_tick}}</h3>
+            <p>{{home_step_tick_text}}</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Ticked means usable at the address "Open TodoTik" leads to, not only in the sandbox.
+           Calls were not open there on 2026-12-24.  When they are, tick them, and say in the
+           sovereignty section where live calls travel. -->
+      <h3 class="status-h">{{home_status_heading}}</h3>
+      <ul class="status">
+        <li class="done">{{home_status_map}}</li>
+        <li class="done">{{home_status_messages}}</li>
+        <li class="done">{{home_status_files}}</li>
+        <li class="done">{{home_status_passkey}}</li>
+        <li class="done">{{home_status_consents}}</li>
+        <li class="done">{{home_status_prices}}</li>
+        <li><strong>{{home_status_next}}</strong> {{home_status_next_text}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="values" aria-label="{{home_values_label}}">
+    <div class="column">
+      <h2>{{home_place_heading}}</h2>
+      <p>{{home_place_text}}</p>
+    </div>
+    <figure>
+      <img src="/assets/landing/map-eu.webp" width="1280" height="800" alt="{{home_map_alt}}">
+      <figcaption>{{home_map_caption}}</figcaption>
+    </figure>
+    <div class="column">
+      <h2>{{home_people_heading}}</h2>
+      <p>{{home_people_text}}</p>
+      <h2>{{home_agreements_heading}}</h2>
+      <p>{{home_agreements_text pricing="/open/eu/pricing"}}</p>
+    </div>
+  </section>
+
+  <section class="sovereign" aria-labelledby="sovereign-h">
+    <div class="column">
+      <h2 id="sovereign-h">{{home_sovereign_heading}}</h2>
+      <p>{{home_sovereign_regions}}</p>
+      <p>{{home_sovereign_data privacy="/privacy"}}</p>
+      <dl class="regions">
+        <div><dt><a href="/open/eu">todotik.eu</a></dt><dd>{{@region code="EU"}}</dd></div>
+        <div><dt><a href="/open/net">todotik.net</a></dt><dd>{{home_region_global}}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="meet" aria-labelledby="meet-h">
+    <div class="column">
+      <img src="/assets/mascot/read.webp" width="294" height="334" alt="{{home_totodo_alt}}">
+      <div>
+        <h2 id="meet-h">{{home_totodo_heading}}</h2>
+        <p>{{home_totodo_text}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="column">
+      <h2 id="about-h">{{home_name_heading}}</h2>
+      <p>{{home_name_text todo='<i lang="es">Todo</i>' tik='<i>Tik</i>'}}</p>
+      <p class="actions"><a class="button" href="/open">{{open_todotik}}</a></p>
+    </div>
+  </section>
+</main>

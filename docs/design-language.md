@@ -298,7 +298,7 @@ The corporate website follows a content-first responsive approach:
 | Breakpoint | Layout |
 |------------|--------|
 | < 640px (mobile) | Single column, full-width prose, hamburger nav, stacked footer |
-| 640–1024px (tablet) | Single column, prose with side margins, inline nav |
+| 640–1024px (tablet) | Single column, prose with side margins; inline nav from 900px, where the menu fits in one line in every language |
 | > 1024px (desktop) | Single column centred (max-w-3xl), full nav, horizontal footer |
 
 No multi-column layouts.  The single-column prose container scales through
@@ -328,14 +328,16 @@ Corporate-specific requirements:
 
 ## Internationalisation
 
-Same 34 locales as the product app (`todotik-identity` I-9.1).
+Same locales as the product app (`todotik-common` `UX-I18N-LOCALES`).
+[localisation.md](localisation.md) says how the pages are translated, and how a
+visitor's language goes along into the app.
 
 - RTL layout support: `dir="rtl"` on `<html>` for Arabic, Hebrew, Persian.
   Logical CSS properties throughout (no physical `left`/`right`).
-- Legal content: translated professionally (XLIFF interchange, per I-9.1.3).
-  Legal translations are jurisdiction-sensitive — the EU privacy policy may
-  differ from the UAE version.
-- Locale switcher: shows native language names (e.g. "العربية" not "Arabic").
+- Legal content: each translated policy says that it is a translation, and links
+  to the English original.
+- Locale switcher: a button with the current language's name, which opens a list
+  of links. It shows native language names (e.g. "العربية" not "Arabic").
 
 ---
 

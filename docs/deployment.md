@@ -14,15 +14,15 @@ earlier version is restored.
 
 ## What is published
 
-Cloudflare serves the files `.assetsignore` names: the pages, which are the
-`.html` files at the repository root, `assets/`, the icons,
-`site.webmanifest` and `.well-known/`, with the headers in `_headers`. `privacy.html` answers at
-`/privacy`. Nothing else in the repository is published, and a new folder must
-be added to `.assetsignore`. `_redirects` keeps the address `/abuse` of the
-earlier website, which now leads to `/use-restrictions`.
+Cloudflare serves the files in `dist/`, with the headers in `_headers`.
+`scripts/build.ts` makes them, and Wrangler runs it before it deploys: every page
+in every language ([localisation.md](localisation.md)), and the files its `FILES`
+names. Nothing else in the repository is published, and a new folder must be
+added to `FILES`. `_redirects` keeps the address `/abuse` of the earlier website,
+which now leads to `/use-restrictions`.
 
 `_headers` marks each page `no-transform`, because Cloudflare otherwise puts its
-analytics script into it. A new page needs the same line.
+analytics script into it.
 
 `.well-known/security.txt` has an expiry date, which must be moved on before it
 passes.
@@ -31,10 +31,12 @@ Cloudflare serves `/assets/` and the icons without running any code. The Worker'
 runs for every other address:
 
 - `www.todotik.com` leads to the same address at `todotik.com`.
-- `/open` redirects to the visitor's regional site, by country.
+- `/open` redirects to the visitor's regional site, by country, in the language
+  they have been using. `/open/eu` and `/open/net` name the region.
 - `/health` reports the running version, as the `X-Build-Version` header does
   on every answer from the code.
-- A page or another published file is served; any other address is not found.
+- A page is served in the visitor's language, and any other published file as it
+  is. Any other address is not found.
 
 The Worker keeps no request logs, because they would hold visitors' addresses
 and countries.
@@ -49,6 +51,11 @@ company first, and copied here after. The page and its source must say the same:
 |---|---|
 | `/privacy` | `policies/privacy.md` of `todotik-common` |
 | `/terms`, `/use-restrictions` | The earlier website's, dated 1 January 2024 |
+
+That text is the English one, in `locales/todotik_web_en.json`. A policy in any
+other language is a translation, and says so, with a link to the English. When
+the wording changes, change every language with it, and the date in the page's
+template.
 
 `/delete` is this website's own. Accounts are deleted by staff on request, so it
 says how to ask.
@@ -73,6 +80,12 @@ curl -sI https://todotik.com/open
 
 The first gives the version deployed; the second a `302` to `todotik.eu` or
 `todotik.net`.
+
+```bash
+curl -sI 'https://todotik.com/open?locale=fi'
+```
+
+This one leads to an address that ends in `?locale=fi`.
 
 ## The earlier website
 

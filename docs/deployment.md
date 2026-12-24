@@ -14,9 +14,15 @@ earlier version is restored.
 
 ## What is published
 
-Cloudflare serves the files `.assetsignore` names, `index.html` and `assets/`,
-with the headers in `_headers`. Nothing else in the repository is published. A
-new page or folder must be added to `.assetsignore`.
+Cloudflare serves the files `.assetsignore` names: the pages, which are the
+`.html` files at the repository root, `assets/`, `favicon.ico` and
+`.well-known/`, with the headers in `_headers`. `privacy.html` answers at
+`/privacy`. Nothing else in the repository is published, and a new folder must
+be added to `.assetsignore`. `_redirects` keeps the address `/abuse` of the
+earlier website, which now leads to `/use-restrictions`.
+
+`.well-known/security.txt` has an expiry date, which must be moved on before it
+passes.
 
 The Worker's code, `src/`, answers only addresses that no file has:
 
@@ -27,6 +33,20 @@ The Worker's code, `src/`, answers only addresses that no file has:
 
 The Worker keeps no request logs, because they would hold visitors' addresses
 and countries.
+
+## The policies
+
+The Privacy Policy, the Terms of Service and the Use Restrictions Policy are
+issued by TodoTik, S.L., not by this website. Their wording is changed by the
+company first, and copied here after. The page and its source must say the same:
+
+| Page | Text |
+|---|---|
+| `/privacy` | `policies/privacy.md` of `todotik-common` |
+| `/terms`, `/use-restrictions` | The earlier website's, dated 1 January 2024 |
+
+`/delete` is this website's own. Accounts are deleted by staff on request, so it
+says how to ask.
 
 ## What it needs
 
@@ -59,6 +79,9 @@ The first gives the version deployed; the second a `302` to `todotik.eu` or
    today, compared one by one. Mail depends on them.
 3. `wrangler.toml` has a route for `todotik.com`, that route is released, and
    `www.todotik.com` redirects to it.
+
+The earlier website's consulting page, `/consulting`, is retired: it is not
+carried over, and its address is not found here.
 
 The earlier website stays in place until the new one is seen to work, so that
 the change can be undone.

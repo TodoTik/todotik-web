@@ -1,5 +1,7 @@
 # What the website publishes: nothing but the entries named here.
 /*
-!/index.html
+!/*.html
+!/favicon.ico
+!/.well-known
 !/assets
 /assets/brand/README.md

@@ -5,6 +5,11 @@
 ### Added
 
 - The brand landing page, with Totodo.
+- The Privacy Policy, the Terms of Service and the Use Restrictions Policy, with
+  the wording of the earlier website, at `/privacy`, `/terms` and
+  `/use-restrictions`. `/abuse` leads to the last.
+- `/delete`, which says how to have an account deleted.
+- `/.well-known/security.txt`.
 - `/open`, which sends visitors in the EU and the EEA to `todotik.eu` and all
   others to `todotik.net`.
 - `/health`, which reports the running version.

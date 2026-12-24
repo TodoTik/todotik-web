@@ -216,7 +216,7 @@ Storytelling page bridging product and brand:
 - Company narrative in prose
 - Team member cards (if used): flat, name + role + photo, no hover/expand
 - Milestone timeline (optional): vertical list, not an interactive timeline
-- Entity information: TodoTik SL (Spain), TodoTik Riyada Ltd (UAE, RAK ICC)
+- Entity information: TodoTik SL (Spain), TodoTik Riyada Ltd (UAE)
 
 The About page is the one institutional surface where card patterns are
 permitted — sparingly, and only for layout grouping (team, milestones), not
@@ -278,7 +278,7 @@ Content:
 
 ```
 © 2026 TodoTik SL                                     [Logo mark]
-TodoTik SL (Spain) · TodoTik Riyada Ltd (UAE, RAK ICC)
+TodoTik SL (Spain) · TodoTik Riyada Ltd (UAE)
 
 Privacy · Terms · Cookies · Imprint
 

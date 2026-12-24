@@ -1,0 +1,21 @@
+# The website's Worker: static pages, and src/index.ts for /open and /health.
+# One global site.  docs/deployment.md says how it is deployed.
+
+name = "todotik-web"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+workers_dev = false
+preview_urls = false
+
+# No request logs: they would hold visitors' addresses and countries, and
+# /open stores nothing about a visitor.
+[observability]
+enabled = false
+
+# The site's files stand at the repository root; .assetsignore says which of
+# them are published, and _headers what they are served with.
+[assets]
+directory = "."
+
+# No route yet: the DNS of todotik.com is not at Cloudflare, and a route needs it
+# to be.  It comes with that move (docs/deployment.md § Moving the domain).

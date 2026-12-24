@@ -345,7 +345,7 @@ The corporate website currently has no framework (`todotik-web` CLAUDE.md).
 When a framework is introduced, it should align with the platform decisions:
 
 **Recommended:** Astro — static-first, Markdown content support, Tailwind
-integration, Cloudflare Pages deployment, partial hydration for interactive
+integration, Cloudflare Workers deployment, partial hydration for interactive
 elements (locale switcher).  This was identified as a candidate in
 `todotik-app` ADR 0003 context.
 

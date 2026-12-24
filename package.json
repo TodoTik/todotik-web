@@ -1,0 +1,25 @@
+{
+  "name": "todotik-web",
+  "version": "0.1.0-0",
+  "private": true,
+  "description": "TodoTik's public website, todotik.com: static pages and the /open redirect, served by one global Cloudflare Worker",
+  "type": "module",
+  "engines": {
+    "node": "^24.22.1"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "lint": "tsc --noEmit",
+    "test": "node --test 'test/**/*.test.ts'",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260728.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.114.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  }
+}

@@ -3,8 +3,8 @@ kind: Component
 metadata:
   name: todotik-web
   title: "TodoTik Web"
-  description: "Public company website for todotik.com, deployed to Cloudflare Pages."
-  tags: [website, public, cloudflare-pages]
+  description: "Public company website for todotik.com, served by a Cloudflare Worker."
+  tags: [website, public, cloudflare-workers]
   annotations:
     backstage.io/source-location: url:https://github.com/TodoTik/todotik-web/
     todotik.net/classification: Public

@@ -1,6 +1,6 @@
 # Changelog: `todotik-web` v0
 
-## 0.1.0-0 [Unreleased]
+## [0.1.0] - 2026-12-24
 
 ### Added
 
@@ -23,4 +23,5 @@
 
 Release: todotik-web-0.1.0
 
-[Unreleased]: https://github.com/TodoTik/todotik-web/commits/main
+[Unreleased]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.1.0...HEAD
+[0.1.0]: https://github.com/TodoTik/todotik-web/releases/tag/todotik-web-0.1.0

@@ -7,7 +7,7 @@ Org-level standards and full project context: `TodoTik/todotik-ops` → `CLAUDE.
 
 ## Purpose
 
-Static website for todotik.com. Currently a placeholder; will become the public product/company site.
+Static website for todotik.com: the global brand landing page, from which "Open TodoTik" leads to the visitor's region.
 Deployed automatically via Cloudflare Pages on push to `main`.
 
 ---
@@ -15,7 +15,10 @@ Deployed automatically via Cloudflare Pages on push to `main`.
 ## Key Files
 
 ```
-index.html    # Main page (currently: "Coming soon" placeholder)
+index.html         # Landing page
+assets/landing/    # Its stylesheet and pictures
+assets/mascot/     # Totodo
+functions/open.js  # /open: redirects to the visitor's regional site
 ```
 
 ---

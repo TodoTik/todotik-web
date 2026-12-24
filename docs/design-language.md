@@ -186,11 +186,28 @@ The entry point for todotik.com.  Bridges marketing and institutional:
 - Hero: one-sentence value proposition, product screenshot or illustration
 - Brief feature highlights (may use a restrained card pattern — flat, no
   shadows, no interaction)
-- Call to action: "Open TodoTik" → sovereign redirect
+- Call to action: "Open TodoTik" → `/open`, the sovereign redirect:
+  `todotik.eu` for visitors in the EU and the EEA, `todotik.net` for all others
 - Footer (full)
 
 The landing page is the only corporate page that may borrow the card
 metaphor — and only visually, without interactive behaviour.
+
+It is warmer than the other corporate pages, to suit Totodo, the mascot, while
+staying flat, still and single-column.  It departs from the rules above in three
+ways, which no other page takes:
+
+| Departure | Value |
+|-----------|-------|
+| Larger headings | h1 `clamp(2.75rem, 9vw, 4.5rem)`, h2 `clamp(1.625rem, 4vw, 2.125rem)` |
+| A tinted band | `#F8F9FA` (Surface) behind *How a Tik works* |
+| One brand-colour band | `#304050` behind the sovereignty section, with white text and `#4CC4DC` links (5.18:1) |
+
+Buttons and other controls have 6px corners (`radius.sm` of the shared design
+tokens) and are at least 44px high.
+
+The page presents a feature as available only where it is open at the address
+"Open TodoTik" leads to, not in the sandbox alone.
 
 ### About (`/about`)
 
@@ -249,8 +266,8 @@ Navigation items:
 | Open TodoTik | Visible (primary action, cyan accent) | In menu |
 | Locale | Visible (compact selector) | In menu |
 
-"Open TodoTik" links to the sovereign entry point — `todotik.com` redirect
-logic (see `todotik-app` §3.1) determines the correct sovereign TLD.
+"Open TodoTik" links to `/open` on `todotik.com`, whose redirect logic (see
+`todotik-app` §3.1) determines the correct sovereign TLD.
 
 ### Footer
 

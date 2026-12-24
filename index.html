@@ -1,12 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TodoTik</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TodoTik: what ticks you?</title>
+  <meta name="description" content="One matter in front of you, and the place and people around it. TodoTik holds both.">
+  <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/landing/landing.css">
 </head>
 <body>
-  <h1>TodoTik</h1>
-  <p>Coming soon.</p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#main">
+      <picture>
+        <source media="(min-width: 640px)" srcset="assets/brand/logo-with-text.svg">
+        <img src="assets/brand/logo.svg" alt="TodoTik" height="36">
+      </picture>
+    </a>
+    <nav id="menu" popover aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#legal">Legal</a>
+      <label class="language">
+        <span class="visually-hidden">Language</span>
+        <select autocomplete="off">
+          <option lang="de" disabled>Deutsch</option>
+          <option lang="en" selected>English</option>
+          <option lang="es" disabled>Español</option>
+          <option lang="fr" disabled>Français</option>
+          <option lang="fi" disabled>Suomi</option>
+          <option lang="sv" disabled>Svenska</option>
+        </select>
+      </label>
+      <a class="button" href="/open">Open TodoTik</a>
+    </nav>
+    <button class="menu-button" type="button" popovertarget="menu">Menu</button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <img class="totodo" src="assets/mascot/spread.webp" width="970" height="550" alt="Totodo, a dark blue owl with a cyan crest, wings spread wide.">
+      <h1>What ticks you?</h1>
+      <p class="lead">One matter in front of you, and the place and people around it. TodoTik holds both.</p>
+      <p class="actions">
+        <a class="button" href="/open">Open TodoTik</a>
+        <a href="#tik">How a Tik works</a>
+      </p>
+    </section>
+
+    <section class="tik" id="tik" aria-labelledby="tik-h">
+      <div class="column">
+        <h2 id="tik-h">A Tik is a matter that asks for attention</h2>
+        <p>Say the lamp on your corner has gone dark.</p>
+        <ol class="steps">
+          <li>
+            <img src="assets/mascot/notice.webp" width="292" height="384" alt="">
+            <div>
+              <h3>Notice</h3>
+              <p>You walk home, and the corner is unlit. You make a note of it. For now it is yours alone.</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/mascot/raise.webp" width="352" height="346" alt="">
+            <div>
+              <h3>Raise</h3>
+              <p>You let others see it. Neighbours who miss the same light raise it with you: one matter, many voices.</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/mascot/carry.webp" width="465" height="328" alt="">
+            <div>
+              <h3>Refer</h3>
+              <p>Someone knows who looks after the lamps. You, or they, refer the matter to those who can deal with it.</p>
+            </div>
+          </li>
+          <li>
+            <img src="assets/mascot/tick.webp" width="412" height="352" alt="">
+            <div>
+              <h3>Tick</h3>
+              <p>The light is back. You tick it, and so does everyone else who is satisfied.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- LAUNCH GATE: ticked means usable at the address "Open TodoTik" leads to, not only in the sandbox.
+             When calls open there, tick them, and say in the sovereignty section where live calls travel. -->
+        <h3 class="status-h">What we have ticked so far</h3>
+        <ul class="status">
+          <li class="done">The map, with streets, buildings and address search</li>
+          <li class="done">Messages with the people you choose</li>
+          <li class="done">Your files, kept with your account</li>
+          <li class="done">Sign-in with a passkey</li>
+          <li class="done">Your consents, in one list</li>
+          <li class="done">Published prices</li>
+          <li><strong>Next:</strong> Tiks on the map, and calls</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="values" aria-label="Place, people, agreements">
+      <div class="column">
+        <h2>Place</h2>
+        <p>TodoTik opens onto a map, because most things that matter are somewhere. Find an address, look at the street, and start from there.</p>
+      </div>
+      <figure>
+        <img src="assets/landing/map-eu.webp" width="1280" height="800" alt="The TodoTik map showing the streets and buildings of La Línea de la Concepción, with a location search below and the label European Union.">
+        <figcaption>La Línea de la Concepción on todotik.eu. Map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</figcaption>
+      </figure>
+      <div class="column">
+        <h2>People</h2>
+        <p>Talk a matter through with those it concerns, in a conversation you open and can close. Act for yourself, or for an organisation you belong to.</p>
+        <h2>Agreements</h2>
+        <p>Every consent you give is listed, and you can withdraw it in the same place. <a href="https://todotik.eu/pricing">Prices are published</a>, and you pay for what you use.</p>
+      </div>
+    </section>
+
+    <section class="sovereign" aria-labelledby="sovereign-h">
+      <div class="column">
+        <h2 id="sovereign-h">TodoTik is European — designed to respect every sovereign region.</h2>
+        <p>Data lives under the law of the place that holds it. So TodoTik is built as separate regions, each with its own address and its own stores.</p>
+        <p>The databases and files behind todotik.eu are kept in the European Union. The <a href="https://todotik.com/privacy">Privacy Policy</a> says what we hold and why.</p>
+        <dl class="regions">
+          <div><dt><a href="https://todotik.eu/">todotik.eu</a></dt><dd>European Union</dd></div>
+          <div><dt><a href="https://todotik.net/">todotik.net</a></dt><dd>Global</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="meet" aria-labelledby="meet-h">
+      <div class="column">
+        <img src="assets/mascot/read.webp" width="294" height="334" alt="Totodo sitting with a book, wearing round glasses.">
+        <div>
+          <h2 id="meet-h">Meet Totodo</h2>
+          <p>Totodo is a crested owl who notices things. The loose step, the dripping tap, the gate that never quite shuts. Every tick on that chest is something somebody took care of.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="column">
+        <h2 id="about-h">The name</h2>
+        <p><i lang="es">Todo</i> is a task to attend to and, in Spanish, everything. <i>Tik</i> is what ticks you: the matter that asks for attention. The one thing in front of you, and the whole that surrounds it.</p>
+        <p class="actions"><a class="button" href="/open">Open TodoTik</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="legal">
+    <div class="column">
+      <p>© 2026 TodoTik, S.L.<br>TodoTik, S.L. (Spain) · TodoTik Riyada Ltd (UAE, RAK ICC)</p>
+      <nav aria-label="Legal and developers">
+        <a href="https://todotik.com/privacy">Privacy</a>
+        <a href="https://todotik.com/terms">Terms</a>
+        <a href="https://todotik.com/abuse">Report abuse</a>
+        <a href="https://api.todotik.eu/docs">API for developers</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

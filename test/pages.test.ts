@@ -22,6 +22,13 @@ test("every page has the landing page's header and footer", () => {
   }
 })
 
+test("every page tells Cloudflare not to put its analytics script into it", () => {
+  for (const page of pages) {
+    const path = page === "index.html" ? "/" : `/${page.replace(".html", "")}`
+    assert.match(read("_headers"), new RegExp(`^${path}\\n  Cache-Control: public, .*no-transform$`, "m"), page)
+  }
+})
+
 test("every page declares the icons of docs/icon-rendering.md, and they are of the sizes it sets", () => {
   const block = [
     '<meta name="theme-color" content="#4cc4dc">',

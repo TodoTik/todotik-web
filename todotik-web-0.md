@@ -9,6 +9,8 @@
   the wording of the earlier website, at `/privacy`, `/terms` and
   `/use-restrictions`. `/abuse` leads to the last.
 - `/delete`, which says how to have an account deleted.
+- Icons for browsers, iOS and Android, a web manifest, and a preview picture for
+  shared links.
 - `/.well-known/security.txt`.
 - `/open`, which sends visitors in the EU and the EEA to `todotik.eu` and all
   others to `todotik.net`.

@@ -154,6 +154,8 @@ follows this folder automatically.
 | `todotik-common` — `packages/letterhead/frame/assets/logo-with-text.svg` | Byte-identical copy of `logo-with-text.svg` (SHA-256 `602ea3028c9704d6c4262681ca7684f6fd941d24e1e681b7e584ed95a5d91f99`), rasterised at the package's build into the email header's embedded PNG: the pipeline of `../../docs/icon-rendering.md`, plus palette quantisation without dithering | Copy the file again, update the hash here and in the package's test, and release `@todotik/letterhead` |
 | `todotik.com/src/assets/logo.svg` | Byte-identical copy of `logo.svg` | Copy the file again |
 | `todotik.com/public/favicon.ico`, `favicon16.png`, `favicon32.png` | Generated rasters | The Sharp + librsvg pipeline (`../../docs/icon-rendering.md`) |
+| `todotik-web/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | The website's icons: `favicon.svg` is a byte-identical copy of `logo.svg`, the rasters are those of `todotik-identity/src/assets/icons.ts` | Decode them from the regenerated `icons.ts` |
+| `todotik-web/assets/landing/share.png` | `logo-with-text.svg` on white, 1200 × 630, for link previews | The Sharp + librsvg pipeline (`../../docs/icon-rendering.md`) |
 | `todotik-identity/src/assets/icons.ts` | Generated favicons and PWA icons, base64, bundled at build | `node scripts/generate-icons.mjs` |
 | `www.todotik.com/favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png` | Generated rasters in a deployed-copy repo | Regenerate through the pipeline and redeploy — never hand-edited |
 

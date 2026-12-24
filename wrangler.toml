@@ -21,8 +21,8 @@ enabled = false
 # The site's files stand at the repository root; .assetsignore says which of
 # them are published, and _headers what they are served with.
 # The Worker runs before the pages, to lead www to todotik.com; the files of
-# /assets/ need no code, and are free of charge without it.
+# /assets/ and the icons need no code, and are free of charge without it.
 [assets]
 directory = "."
 binding = "ASSETS"
-run_worker_first = ["/*", "!/assets/*"]
+run_worker_first = ["/*", "!/assets/*", "!/favicon.*", "!/*.png"]

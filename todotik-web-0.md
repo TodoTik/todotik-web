@@ -1,5 +1,18 @@
 # Changelog: `todotik-web` v0
 
+## 0.2.2-0 [Unreleased]
+
+### Changed
+
+- The Finnish landing page's lead sentence is reworded.
+- Deployment: Release tag `todotik-web-0.2.2`. No other configuration changes.
+
+### Fixed
+
+- The name TodoTik has its right Finnish partitive, "TodoTikkiä".
+
+Release: todotik-web-0.2.2
+
 ## [0.2.1] - 2026-12-24
 
 ### Changed

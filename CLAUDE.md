@@ -1,6 +1,6 @@
 # todotik-web — Claude Code Context
 
-Public company website, deployed to Cloudflare Pages.
+Public company website, served by a Cloudflare Worker.
 Org-level standards and full project context: `TodoTik/todotik-ops` → `CLAUDE.md`.
 
 ---
@@ -8,7 +8,7 @@ Org-level standards and full project context: `TodoTik/todotik-ops` → `CLAUDE.
 ## Purpose
 
 Static website for todotik.com: the global brand landing page, from which "Open TodoTik" leads to the visitor's region.
-Deployed automatically via Cloudflare Pages on push to `main`.
+A release tag deploys it; a merge to `main` does not: [`docs/deployment.md`](docs/deployment.md).
 
 ---
 
@@ -18,17 +18,18 @@ Deployed automatically via Cloudflare Pages on push to `main`.
 index.html         # Landing page
 assets/landing/    # Its stylesheet and pictures
 assets/mascot/     # Totodo
-functions/open.js  # /open: redirects to the visitor's regional site
+src/               # The Worker: /open, which redirects to the visitor's regional site, and /health
+.assetsignore      # Which files are published
 ```
 
 ---
 
 ## Stack
 
-- **Hosting:** Cloudflare Pages (auto-deploy from this repo's `main` branch)
+- **Hosting:** one global Cloudflare Worker with static files (`wrangler.toml`)
 - **Assets:** Large/binary assets served from `todotik-public` R2 bucket
 - **DNS:** todotik.com — currently in AWS Route53 (legacy); migration to Cloudflare DNS planned when retiring AWS stack
-- **Build step:** None currently (pure static HTML); add `build.command` in Pages settings if a framework is introduced
+- **Build step:** None for the pages (static HTML and CSS). `npm run lint` and `npm test` check the Worker
 
 ---
 
@@ -54,7 +55,7 @@ base, same 24 locales and RTL support as the product app.
 
 ## Conventions
 
-- Keep `main` always deployable — Cloudflare Pages deploys on every push
+- Keep `main` always deployable — a release takes everything merged
 - Static assets (images, PDFs, logos) that are large or reused across contexts → `todotik-public` R2, not this repo
 - If a framework is added (e.g. Astro, Next.js), update this CLAUDE.md with build/dev instructions
 

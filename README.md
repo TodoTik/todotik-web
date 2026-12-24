@@ -1,14 +1,10 @@
 # todotik-web
 
-Public company website source, hosted on **Cloudflare Pages**.
+TodoTik's public website, `todotik.com`: static pages and a small redirect,
+served by one Cloudflare Worker.
 
-## Cloudflare Pages Setup
-
-1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → Pages
-2. Create new project → Connect to Git → Select `TodoTik/todotik-web`
-3. Build settings:
-   - Build command: *(none — static site)*
-   - Output directory: `/`
-4. Deploy
-
-Static assets served from `todotik-public` R2 bucket where needed.
+- Run it: `npm ci`, then `npm run dev`
+- Check it: `npm run lint` and `npm test`
+- Deploy it: [docs/deployment.md](docs/deployment.md)
+- Design: [docs/design-language.md](docs/design-language.md)
+- Brand assets: [assets/brand](assets/brand/README.md)

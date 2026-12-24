@@ -1,0 +1,88 @@
+name: Deploy
+
+# Classification: Public.
+#
+# Checks every pull request, and every merge to main, that can change what the
+# site serves.  Deploys a release tag, todotik-web-<semver>, and nothing else.
+# docs/deployment.md is the guide.
+#
+# A pull request from a fork gets the checks alone: they need no secret.
+on:
+  push:
+    branches: [main]
+    # Path filters do not apply to tags.
+    tags: ["todotik-web-[0-9]+.[0-9]+.[0-9]+"]
+    paths: &site
+      - index.html
+      - assets/**
+      - src/**
+      - test/**
+      - scripts/**
+      - _headers
+      - .assetsignore
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+      - wrangler.toml
+      - .github/workflows/deploy.yml
+  pull_request:
+    # `ready_for_review` runs the checks when a draft is put forward; a draft runs none.
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: *site
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: package.json
+          check-latest: true
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npx wrangler deploy --dry-run
+
+  deploy:
+    needs: check
+    # Nothing but a release tag deploys, pushed or dispatched.
+    if: startsWith(github.ref, 'refs/tags/todotik-web-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    # A deployment is never cancelled; a newer one replaces any still waiting.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: package.json
+          check-latest: true
+      - run: npm ci
+      - name: The tag names the version it releases
+        run: test "$GITHUB_REF_NAME" = "todotik-web-$(node -p 'require("./package.json").version')"
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy

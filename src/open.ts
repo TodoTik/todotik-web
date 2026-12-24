@@ -10,7 +10,7 @@ const EEA = new Set([
   "IS", "LI", "NO",
 ])
 
-export function onRequestGet({ request }) {
-  const location = EEA.has(request.cf?.country) ? "https://todotik.eu/" : "https://todotik.net/"
-  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } })
+/** The regional site for a visitor from `country`, an ISO 3166-1 alpha-2 code. */
+export function regionalSite(country: string | undefined): string {
+  return country !== undefined && EEA.has(country) ? "https://todotik.eu/" : "https://todotik.net/"
 }

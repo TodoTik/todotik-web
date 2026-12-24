@@ -18,11 +18,16 @@ routes = [
 [observability]
 enabled = false
 
-# The site's files stand at the repository root; .assetsignore says which of
-# them are published, and _headers what they are served with.
-# The Worker runs before the pages, to lead www to todotik.com; the files of
-# /assets/ and the icons need no code, and are free of charge without it.
+# scripts/build.ts makes the site in dist/: every page in every language, and
+# the files it names.  _headers says what they are served with.
+[build]
+command = "npm run build"
+watch_dir = ["pages", "locales", "assets", "src", "scripts"]
+
+# The Worker runs before the pages, to serve them in the visitor's language and
+# to lead www to todotik.com; the files of /assets/ and the icons need no code,
+# and are free of charge without it.
 [assets]
-directory = "."
+directory = "dist"
 binding = "ASSETS"
 run_worker_first = ["/*", "!/assets/*", "!/favicon.*", "!/*.png"]

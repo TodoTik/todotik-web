@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}" dir="{{@dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{@title}}</title>
+  <meta name="description" content="{{@description}}">
+  {{@addresses}}
+  <meta name="theme-color" content="#4cc4dc">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TodoTik">
+  <meta property="og:title" content="{{@title}}">
+  <meta property="og:description" content="{{@description}}">
+  <meta property="og:image" content="https://todotik.com/assets/landing/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{share_image_alt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/landing/landing.css">
+  <link rel="stylesheet" href="/assets/legal/legal.css">
+</head>
+<body>
+  <a class="skip" href="#main">{{skip_to_content}}</a>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <picture>
+        <source media="(min-width: 640px)" srcset="/assets/brand/logo-with-text.svg">
+        <img src="/assets/brand/logo.svg" alt="TodoTik" height="36">
+      </picture>
+    </a>
+    <nav id="menu" popover aria-label="{{menu_label}}">
+      <a href="/#about">{{menu_about}}</a>
+      <a href="#legal">{{menu_legal}}</a>
+      <button class="language-button" type="button" popovertarget="languages"><span class="visually-hidden">{{menu_language}}</span> {{@language}}</button>
+      <div id="languages" popover>
+        <ul>
+          {{@languages}}
+        </ul>
+      </div>
+      <a class="button" href="/open">{{open_todotik}}</a>
+    </nav>
+    <button class="menu-button" type="button" popovertarget="menu">{{menu_button}}</button>
+  </header>
+
+  {{@main}}
+
+  <footer class="site-footer" id="legal">
+    <div class="column">
+      <p><bdi dir="ltr">© 2026 TodoTik, S.L.</bdi><br><bdi>TodoTik, S.L. ({{@region code="ES"}})</bdi> · <bdi>TodoTik Riyada Ltd ({{@region code="AE"}})</bdi></p>
+      <nav aria-label="{{footer_label}}">
+        <a href="/privacy">{{footer_privacy}}</a>
+        <a href="/terms">{{footer_terms}}</a>
+        <a href="/use-restrictions">{{footer_use_restrictions}}</a>
+        <a href="/delete">{{delete_title}}</a>
+        <a href="mailto:support@todotik.com">{{footer_support}}</a>
+        <a href="https://api.todotik.eu/docs">{{footer_api}}</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

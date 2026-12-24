@@ -13,7 +13,8 @@ on:
     # Path filters do not apply to tags.
     tags: ["todotik-web-[0-9]+.[0-9]+.[0-9]+"]
     paths: &site
-      - '*.html'
+      - pages/**
+      - locales/**
       - favicon.*
       - '*.png'
       - site.webmanifest
@@ -24,7 +25,6 @@ on:
       - scripts/**
       - _headers
       - _redirects
-      - .assetsignore
       - package.json
       - package-lock.json
       - tsconfig.json

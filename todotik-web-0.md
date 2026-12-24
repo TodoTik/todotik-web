@@ -14,8 +14,10 @@
   others to `todotik.net`.
 - `/health`, which reports the running version.
 - Deployment: The new Worker `todotik-web`, deployed by
-  `.github/workflows/deploy.yml` from its release tag. It has no route yet, so
-  no address leads to it (`docs/deployment.md` § Moving the domain).
+  `.github/workflows/deploy.yml` from its release tag, on the routes
+  `todotik.com/*` and `www.todotik.com/*`. They carry traffic once the two
+  records are proxied in todotik-infra.
+- `www.todotik.com`, which leads to `todotik.com`.
 
 Release: todotik-web-0.1.0
 

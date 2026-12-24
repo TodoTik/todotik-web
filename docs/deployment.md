@@ -4,7 +4,7 @@ The website is one Cloudflare Worker with the site's static files. It is one
 global site: it holds no user data, and has no regional copies.
 
 - **Worker:** `todotik-web`.
-- **Address:** `todotik.com`, once the domain has moved (below).
+- **Address:** `todotik.com`. `www.todotik.com` leads to it.
 - **Deploys:** a release tag, `todotik-web-<version>`. A merge to `main` deploys
   nothing.
 
@@ -24,12 +24,14 @@ earlier website, which now leads to `/use-restrictions`.
 `.well-known/security.txt` has an expiry date, which must be moved on before it
 passes.
 
-The Worker's code, `src/`, answers only addresses that no file has:
+Cloudflare serves `/assets/` without running any code. The Worker's code, `src/`,
+runs for every other address:
 
+- `www.todotik.com` leads to the same address at `todotik.com`.
 - `/open` redirects to the visitor's regional site, by country.
 - `/health` reports the running version, as the `X-Build-Version` header does
   on every answer from the code.
-- Any other address is not found.
+- A page or another published file is served; any other address is not found.
 
 The Worker keeps no request logs, because they would hold visitors' addresses
 and countries.
@@ -52,8 +54,9 @@ says how to ask.
 
 - **GitHub:** the Actions secrets `CLOUDFLARE_API_TOKEN` and
   `CLOUDFLARE_ACCOUNT_ID`.
-- **DNS:** the `todotik.com` zone at Cloudflare. Until then the Worker has no
-  route, so a release deploys but no address leads to it.
+- **DNS:** the proxied records of `todotik.com` and `www.todotik.com`, in
+  `todotik-infra` (`terraform/todotik-com.tf`). The Worker's routes are in
+  `wrangler.toml`.
 
 ## Check a deployment
 
@@ -68,23 +71,16 @@ curl -sI https://todotik.com/open
 The first gives the version deployed; the second a `302` to `todotik.eu` or
 `todotik.net`.
 
-## Moving the domain
+## The earlier website
 
-`todotik.com` still leads to the earlier website. Before it leads here:
+The earlier website and its application, at Amazon, served `todotik.com` until
+December 2026. `todotik-infra` `docs/todotik-com-dns-move.md` says how the
+domain moved, and how to go back.
 
-1. `/privacy`, `/terms`, `/abuse`, `/delete` and `/.well-known/security.txt`
-   answer at the same addresses on this site. Other services and published
-   documents link to them.
-2. The `todotik.com` zone at Cloudflare holds every DNS record the domain has
-   today, compared one by one. Mail depends on them.
-3. `wrangler.toml` has a route for `todotik.com`, that route is released, and
-   `www.todotik.com` redirects to it.
-
-The earlier website's consulting page, `/consulting`, is retired: it is not
-carried over, and its address is not found here.
-
-The earlier website stays in place until the new one is seen to work, so that
-the change can be undone.
+Other services and published documents link to `/privacy`, `/terms`, `/abuse`,
+`/delete` and `/.well-known/security.txt`, so these addresses are kept. The
+earlier website's consulting page, `/consulting`, is retired: its address is not
+found here.
 
 ## On your own machine
 

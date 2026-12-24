@@ -1,5 +1,18 @@
 # Changelog: `todotik-web` v0
 
+## 0.2.1-0 [Unreleased]
+
+### Changed
+
+- Deployment: Release tag `todotik-web-0.2.1`. No other configuration changes.
+
+### Fixed
+
+- The Finnish landing page's lead sentence reads naturally, and the name TodoTik
+  takes the right vowels in its Finnish endings.
+
+Release: todotik-web-0.2.1
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

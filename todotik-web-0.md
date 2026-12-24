@@ -1,5 +1,18 @@
 # Changelog: `todotik-web` v0
 
+## 0.2.5-0 [Unreleased]
+
+### Changed
+
+- The Terms of Service say where data is kept: in the European Union for
+  `todotik.eu`, with calls carried through the data center nearest to each
+  participant, and in any country for `todotik.net`, in line with the policies.
+  They said that all customer data is processed in the European Union alone,
+  which the Privacy Policy contradicted. The Terms are dated 24 December 2026.
+- Deployment: Release tag `todotik-web-0.2.5`. No other configuration changes.
+
+Release: todotik-web-0.2.5
+
 ## [0.2.4] - 2026-12-24
 
 ### Changed

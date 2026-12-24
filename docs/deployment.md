@@ -50,7 +50,8 @@ company first, and copied here after. The page and its source must say the same:
 | Page | Text |
 |---|---|
 | `/privacy` | `policies/privacy.md` of `todotik-common` |
-| `/terms`, `/use-restrictions` | The earlier website's, dated 1 January 2024 |
+| `/terms` | The earlier website's, with where data is kept restated on 24 December 2026 |
+| `/use-restrictions` | The earlier website's, dated 1 January 2024 |
 
 That text is the English one, in `locales/todotik_web_en.json`. A policy in any
 other language is a translation, and says so, with a link to the English. When

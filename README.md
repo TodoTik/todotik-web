@@ -3,7 +3,9 @@
 TodoTik's public website, `todotik.com`: static pages in every language of
 the platform and a small redirect, served by one Cloudflare Worker.
 
-- Run it: `npm ci`, then `npm run dev`
+- Install, from the shared pnpm store:
+  `direnv exec ~/workspace/todotik-ops node ~/workspace/todotik-ops/scripts/install-local.mjs "$PWD"`
+- Run it: `npm run dev`
 - Check it: `npm run lint` and `npm test`
 - Deploy it: [docs/deployment.md](docs/deployment.md)
 - Languages: [docs/localisation.md](docs/localisation.md)

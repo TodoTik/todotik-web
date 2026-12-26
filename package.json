@@ -10,12 +10,13 @@
   "scripts": {
     "dev": "wrangler dev",
     "build": "node scripts/build.ts",
-    "lint": "tsc --noEmit",
+    "lint": "tsc --noEmit && tsc --noEmit -p scripts",
     "test": "node --test 'test/**/*.test.ts'",
     "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260728.1",
+    "@types/node": "^26.6.6",
     "typescript": "^6.0.3",
     "wrangler": "^4.114.0"
   },

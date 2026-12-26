@@ -63,7 +63,7 @@ export function renderPage(locale: Locale, page: Page | null): string {
 
   const special: Record<string, (args: Record<string, string>) => string> = {
     lang: () => tag,
-    dir: () => (new Intl.Locale(tag) as Intl.Locale & { getTextInfo(): { direction: string } }).getTextInfo().direction,
+    dir: () => new Intl.Locale(tag).getTextInfo().direction!,
     title: () => (page === "/" ? text(title) : `${text(title)} · TodoTik`),
     description: () => text(description),
     main: () => template(name).replaceAll("\n", "\n  "),

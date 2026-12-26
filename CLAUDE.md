@@ -44,19 +44,20 @@ ready.
 
 - **Finish first, then mark it ready.**  Keep a pull request a draft while you
   work on it, and run the tests your change reaches on the workstation
-  (`TEST-LOCAL`).  Every push to a ready pull request runs its checks again, and
-  each run is billed.  If more work turns up, return it to draft first.
+  (`TEST-LOCAL`).  Every push to a ready pull request runs its checks again.
+  If more work turns up, return it to draft first.
 - **The whole suite runs for a change** to the site: it takes seconds.  If it
   becomes slow, select the tests that the change reaches (`TEST-SELECT`).
-- **Test locally instead of in CI** (`CI-LIGHT-ONLY`).  Local runs are not
-  billed.  A test that passed locally is not run again in CI for the same
-  content: its test report is the evidence.  Add a test to CI only where a local
-  report cannot serve.
+- **Test locally instead of in CI** (`CI-LIGHT-ONLY`).  A test that passed
+  locally is not run again in CI for the same content: its test report is the
+  evidence.  Add a test to CI only where a local report cannot serve.
 - **Attach the test report** (`QA-LOCAL-REPORT`).  Before you mark the pull
   request ready, run the tests your change reaches and attach their report, so
   that the check before the merge can verify that they passed:
   `todotik-ops/scripts/local_checks.py run --ready` does all of it.  When you are
   authorized to merge, use `local_checks.py merge <number>`, not `gh pr merge`.
+- **A pull request from a fork** is checked by CI.  Read its code before you run
+  any of it on the workstation.
 - **Keep CI fast and cheap** (`QA-CI-LIMIT`).  A test job has 1 minute for its
   setup and 6 minutes for its tests, 7 in all.  If your run goes over, your work
   is not done: make the tests or the setup efficient, or move the slowest tests

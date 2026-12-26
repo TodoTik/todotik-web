@@ -70,6 +70,21 @@ test("a policy says that it is a translation, except in English", () => {
   }
 })
 
+test("the files that a style sheet names exist, and every redirect leads to a page", () => {
+  for (const file of readdirSync(new URL("assets/", root), { recursive: true, encoding: "utf8" })) {
+    if (!file.endsWith(".css")) continue
+    for (const [, target] of read(`assets/${file}`).matchAll(/url\(\s*["']?([^"')]+?)["']?\s*\)/g)) {
+      if (/^(data:|https:|#)/.test(target!)) continue
+      const { pathname } = new URL(target!, `https://todotik.com/assets/${file}`)
+      assert.ok(existsSync(new URL(pathname.slice(1), root)), `${file}: ${target}`)
+    }
+  }
+  for (const line of read("_redirects").split("\n")) {
+    const [from, to] = line.split(/\s+/)
+    if (from?.startsWith("/")) assert.ok(isPage(to!), line)
+  }
+})
+
 test("the layout mirrors for right-to-left languages", () => {
   for (const file of ["assets/landing/landing.css", "assets/legal/legal.css"]) {
     assert.doesNotMatch(read(file), /[\s;{](?:(?:margin|padding|border)-)?(?:left|right)\s*:|(?:text-align|float):\s*(?:left|right)/, file)

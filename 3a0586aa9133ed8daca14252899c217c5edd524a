@@ -1,0 +1,71 @@
+{
+ "_type": "https://in-toto.io/Statement/v1",
+ "subject": [
+  {
+   "name": "content",
+   "digest": {
+    "gitTree": "3a0586aa9133ed8daca14252899c217c5edd524a"
+   }
+  },
+  {
+   "name": "head",
+   "digest": {
+    "gitCommit": "3468ba087a41207b7c9c26c72fa2d08defd5367a"
+   }
+  }
+ ],
+ "predicateType": "https://in-toto.io/attestation/test-result/v0.1",
+ "predicate": {
+  "result": "PASSED",
+  "configuration": [
+   {
+    "name": "target",
+    "digest": {
+     "gitCommit": "e72bab2a0b6c87b9057f32e6bd9bda9c3fb33a54"
+    }
+   },
+   {
+    "name": "local_checks.py",
+    "digest": {
+     "gitCommit": "68f8403315d853cd5d1d38e0761fec0ec33f1d36"
+    }
+   },
+   {
+    "name": "environment",
+    "annotations": {
+     "system": "Linux x86_64",
+     "node": "24.24.0",
+     "python": "3.12.16",
+     "started": "2026-12-26T09:36:15+00:00",
+     "finished": "2026-12-26T09:36:22+00:00"
+    }
+   },
+   {
+    "name": "deploy.yml/check/npm run lint",
+    "annotations": {
+     "how": "run",
+     "ran": true
+    }
+   },
+   {
+    "name": "deploy.yml/check/npm test",
+    "annotations": {
+     "how": "run",
+     "ran": true
+    }
+   },
+   {
+    "name": "deploy.yml/check/npx wrangler deploy --dry-run",
+    "annotations": {
+     "how": "run",
+     "ran": true
+    }
+   }
+  ],
+  "passedTests": [
+   "test/index.test.ts",
+   "test/locale.test.ts",
+   "test/pages.test.ts"
+  ]
+ }
+}

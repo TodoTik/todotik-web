@@ -77,6 +77,7 @@ test("the files that a style sheet names exist, and every redirect leads to a pa
       if (/^(data:|https:|#)/.test(target!)) continue
       const { pathname } = new URL(target!, `https://todotik.com/assets/${file}`)
       assert.ok(existsSync(new URL(pathname.slice(1), root)), `${file}: ${target}`)
+      assert.ok(FILES.some((name) => pathname.slice(1).startsWith(name)), `${file}: ${target} is not published`)
     }
   }
   for (const line of read("_redirects").split("\n")) {

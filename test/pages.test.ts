@@ -82,7 +82,11 @@ test("the files that a style sheet names exist, and every redirect leads to a pa
   }
   for (const line of read("_redirects").split("\n")) {
     const [from, to] = line.split(/\s+/)
-    if (from?.startsWith("/")) assert.ok(isPage(to!), line)
+    if (!from?.startsWith("/")) continue
+    const { origin, pathname } = new URL(to ?? "", "https://todotik.com/no-target")
+    if (origin !== "https://todotik.com") continue
+    const [, locale, page] = /^\/([^/]+)(\/.*)$/.exec(pathname) ?? []
+    assert.ok(isPage(pathname) || (LOCALES.some((l) => l === locale) && isPage(page!)), line)
   }
 })
 

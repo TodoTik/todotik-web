@@ -1,0 +1,17 @@
+{
+  "deploy.yml": {
+    "check": {
+      "step-security/harden-runner": "setup",
+      "actions/checkout": "setup",
+      "actions/setup-node": "setup",
+      "npm ci": "setup",
+      "npm run lint": "run",
+      "npm test": {
+        "how": "run",
+        "tests": "test/**/*.test.ts"
+      },
+      "npx wrangler deploy --dry-run": "run"
+    },
+    "deploy": "deployment"
+  }
+}

@@ -3,7 +3,8 @@ name: Deploy
 # Classification: Public.
 #
 # Checks every pull request, and every merge to main, that can change what the
-# site serves.  Deploys a release tag, todotik-web-<semver>, and nothing else.
+# site serves, unless a local run has.  Deploys a release tag,
+# todotik-web-<semver>, and nothing else.
 # docs/deployment.md is the guide.
 #
 # A pull request from a fork gets the checks alone: they need no secret.
@@ -41,7 +42,13 @@ permissions:
 
 jobs:
   check:
-    if: ${{ !github.event.pull_request.draft }}
+    # A local run that passed for this content leaves an entry (QA-LOCAL-REPORT):
+    # GitHub reads it before it starts a runner, so skipping costs nothing.  A
+    # release tag is always checked, since its deployment needs this job.
+    if: >-
+      ${{ !github.event.pull_request.draft && (startsWith(github.ref, 'refs/tags/') ||
+      !contains(vars[format('LOCAL_CHECKS_{0}',
+      github.event.pull_request.head.sha || github.event.head_commit.tree_id)], ' deploy.yml ')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -64,7 +71,7 @@ jobs:
   deploy:
     needs: check
     # Nothing but a release tag deploys, pushed or dispatched.
-    if: startsWith(github.ref, 'refs/tags/todotik-web-')
+    if: ${{ !cancelled() && needs.check.result == 'success' && startsWith(github.ref, 'refs/tags/todotik-web-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: production

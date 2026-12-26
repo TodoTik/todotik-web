@@ -1,0 +1,5 @@
+{
+  "justifications": {
+    "@types/node": "The types of the Node major that the scripts and tests run on (engines.node): with a newer major's, tsc accepts what that Node lacks."
+  }
+}

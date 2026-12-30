@@ -46,7 +46,7 @@ clear footer.  No cards, no complex grids, no interactive elevation.
 │                                                      │
 │                                                      │
 ├──────────────────────────────────────────────────────┤
-│  © TodoTik SL · TodoTik Riyada Ltd                   │  ← institutional footer
+│  © TodoTik, S.L. (Spain)                             │  ← institutional footer
 │  Privacy · Terms · Cookies · Imprint                 │
 │  todotik.eu · todotik.ae · todotik.uk                │
 └──────────────────────────────────────────────────────┘
@@ -216,7 +216,7 @@ Storytelling page bridging product and brand:
 - Company narrative in prose
 - Team member cards (if used): flat, name + role + photo, no hover/expand
 - Milestone timeline (optional): vertical list, not an interactive timeline
-- Entity information: TodoTik SL (Spain), TodoTik Riyada Ltd (UAE)
+- Entity information: TodoTik, S.L. (Spain)
 
 The About page is the one institutional surface where card patterns are
 permitted — sparingly, and only for layout grouping (team, milestones), not
@@ -277,8 +277,7 @@ background (light grey or white with border-top).
 Content:
 
 ```
-© 2026 TodoTik SL                                     [Logo mark]
-TodoTik SL (Spain) · TodoTik Riyada Ltd (UAE)
+© 2026 TodoTik, S.L. (Spain)                          [Logo mark]
 
 Privacy · Terms · Cookies · Imprint
 

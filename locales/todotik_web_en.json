@@ -301,7 +301,7 @@
   "verifactu_example_open": "Open the example (PDF)",
   "verifactu_example_text": "This example comes from the same system as our real invoices. The customer is invented, so it says PRUEBA / TEST where a real invoice says VERI*FACTU, and the agency has it on its test site only.",
   "verifactu_example_text__note": "PRUEBA / TEST and VERI*FACTU are printed on the documents: keep them as they are.",
-  "verifactu_intro": "From {date}, TodoTik, S.L. reports every invoice and credit note to the Spanish tax agency as it issues them, through the agency's VERI*FACTU system. A QR code on the document lets you check that the agency has it.",
+  "verifactu_intro": "From {date}, TodoTik, S.L. reports every invoice and credit note to the Spanish tax agency as it issues them, through the VERI*FACTU system. A QR code on the document lets you check that the agency has it.",
   "verifactu_intro__note": "{date} is a full date in the locale's own format. The Spanish tax agency is the Agencia Tributaria. VERI*FACTU is a name: keep it as it is, in every verifactu_* key.",
   "verifactu_law_heading": "The law",
   "verifactu_law_intro": "The rules, and the agency's own explanation, in Spanish:",

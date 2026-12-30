@@ -110,6 +110,7 @@ test("the layout mirrors for right-to-left languages", () => {
 
 test("dates, numbers, countries and languages are CLDR's", () => {
   assert.ok(renderPage("de", "/privacy").includes("24. Dezember 2026"))
+  assert.ok(renderPage("fr", "/verifactu").includes("À compter du 1er janvier 2027"))
   assert.ok(renderPage("fa", "/privacy").includes("۲. "))
   assert.ok(renderPage("fi", "/").includes("TodoTik, S.L. (Espanja)"))
   for (const name of ["Suomi", "Українська", "العربية"]) assert.ok(renderPage("en", "/").includes(`<bdi>${name}</bdi>`), name)

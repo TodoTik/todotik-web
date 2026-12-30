@@ -58,6 +58,17 @@ other language is a translation, and says so, with a link to the English. When
 the wording changes, change every language with it, and the date in the page's
 template.
 
+`/verifactu` is this website's own, with two documents of the company:
+
+- **The declaration of compliance**, `assets/verifactu/declaration-<version>.txt`, is the
+  text of that version of TodoTik VeriFactu as it was approved, with its date
+  (`todotik-billing`, `apps/verifactu/declarations/`). It stays in Spanish. A test holds
+  it to the approved text. When a new version goes live, publish its declaration here and
+  keep the earlier ones.
+- **The example invoice** comes from the test mode of `todotik.dev`. The page links to
+  its record on the tax agency's test site (`EXAMPLE` in `scripts/build.ts`). If the
+  agency clears that record, the link finds nothing.
+
 `/delete` is this website's own. Accounts are deleted by staff on request, so it
 says how to ask.
 

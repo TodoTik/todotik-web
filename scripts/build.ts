@@ -12,7 +12,7 @@ const read = (path: string) => readFileSync(new URL(path, root), "utf8")
 /** What the site publishes besides its pages: nothing but the files named here. */
 export const FILES = [
   "_headers", "_redirects", ".well-known", "apple-touch-icon.png", "favicon.ico", "favicon.svg",
-  "icon-192.png", "icon-512.png", "site.webmanifest", "assets/landing", "assets/legal", "assets/mascot",
+  "icon-192.png", "icon-512.png", "site.webmanifest", "assets/landing", "assets/legal", "assets/mascot", "assets/verifactu",
   "assets/brand/logo.svg", "assets/brand/logo-text.svg", "assets/brand/logo-with-text.svg",
 ]
 
@@ -41,6 +41,26 @@ const LANGUAGES = LOCALES.map((locale) => ({ locale, name: languageName(locale) 
 
 const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")
+
+/**
+ * The declaration of a version of TodoTik VeriFactu, as it was signed: each of its
+ * numbered points, with what is declared under it.  test/pages.test.ts holds the file
+ * to the text that was approved.
+ */
+function declaration(version: string): string {
+  const blocks = read(`assets/verifactu/declaration-${version}.txt`).trim().split(/\n\n+/)
+  return blocks.map((block) => {
+    const lines = block.split("\n").map(escape)
+    if (!/^\d\.[a-z]\) /.test(lines[0]!)) return `<h3>${lines.join("<br>")}</h3>`
+    const heading = lines[0]!.endsWith(":") ? `<h4>${lines.shift()}</h4>` : ""
+    // A line that ends a sentence ends its paragraph; the others, as of an address, stay together.
+    const text = lines.map((line) => (line.startsWith("- ") ? `<li>${line.slice(2)}</li>` : /[.:]$/.test(line) ? `${line}</p><p>` : `${line}<br>`)).join("")
+    return `${heading}<p>${text.replace(/(?:<li>.*?<\/li>)+/g, (items) => `</p><ul>${items}</ul><p>`)}</p>`.replaceAll("<br></p>", "</p>").replaceAll("<p></p>", "")
+  }).join("\n      ")
+}
+
+/** The example invoice's address on the tax agency's test site: what its QR code holds. */
+export const EXAMPLE = "https://prewww2.aeat.es/wlpl/TIKE-CONT/ValidarQR?nif=B56692643&numserie=EJEMPLO-0001&fecha=30-12-2026&importe=60.50"
 
 const templates = new Map<string, string>()
 function template(name: string): string {
@@ -85,6 +105,8 @@ export function renderPage(locale: Locale, page: Page | null): string {
       locale === DEFAULT_LOCALE ? "" : `<p>{{legal_translation original="/${DEFAULT_LOCALE}${page}"}}</p>`,
     region: ({ code }) => new Intl.DisplayNames([tag], { type: "region" }).of(code!)!,
     number: ({ value }) => number(value!),
+    declaration: ({ version }) => declaration(version!),
+    example: () => escape(EXAMPLE),
   }
 
   // `{{key}}` is a string of the catalogue, and `{{@name}}` one of the above.

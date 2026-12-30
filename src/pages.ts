@@ -5,6 +5,7 @@ export const PAGES = {
   "/privacy": { template: "privacy", title: "privacy_title", description: "privacy_description" },
   "/terms": { template: "terms", title: "terms_title", description: "terms_description" },
   "/use-restrictions": { template: "use-restrictions", title: "use_restrictions_title", description: "use_restrictions_description" },
+  "/verifactu": { template: "verifactu", title: "verifactu_title", description: "verifactu_description" },
   "/delete": { template: "delete", title: "delete_title", description: "delete_description" },
 } as const
 

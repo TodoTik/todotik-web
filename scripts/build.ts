@@ -77,8 +77,11 @@ export function renderPage(locale: Locale, page: Page | null): string {
     return escape(strings[key])
   }
   const number = (value: string) => new Intl.NumberFormat(tag).format(Number(value))
-  const date = (value: string) =>
-    new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(value))
+  const date = (value: string) => {
+    const long = new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(value))
+    // French writes the first of a month as an ordinal, which CLDR's pattern leaves out.
+    return locale === "fr" ? long.replace(/^1 /, "1er ") : long
+  }
   const address = (to: Locale | null) => `https://todotik.com${to ? `/${to}` : ""}${page}`
 
   const special: Record<string, (args: Record<string, string>) => string> = {

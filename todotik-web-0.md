@@ -1,5 +1,22 @@
 # Changelog: `todotik-web` v0
 
+## 0.3.0-0 [Unreleased]
+
+### Added
+
+- A page on TodoTik's invoices and Spain's VERI*FACTU, `/verifactu`, in every
+  language, linked from the footer: how to check an invoice at the tax agency,
+  an example, what the agency receives, and the declaration of compliance of
+  TodoTik VeriFactu 1.0.0 in its Spanish original.
+
+### Changed
+
+- The footer names TodoTik, S.L. alone.
+- French dates write the first of a month as "1er".
+- Deployment: Release tag `todotik-web-0.3.0`. No other configuration changes.
+
+Release: todotik-web-0.3.0
+
 ## [0.2.5] - 2026-12-24
 
 ### Changed
@@ -125,6 +142,7 @@ Release: todotik-web-0.1.1
 
 Release: todotik-web-0.1.0
 
+[Unreleased]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.2.5...HEAD
 [Unreleased]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.2.5...HEAD
 [0.2.5]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.2.4...todotik-web-0.2.5
 [0.2.4]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.2.3...todotik-web-0.2.4

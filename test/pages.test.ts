@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { test } from "node:test"
 import { catalogue, FILES, outputPath, renderPage } from "../scripts/build.ts"
@@ -11,7 +12,7 @@ const pages = Object.keys(PAGES) as Page[]
 const placeholders = (text: string) => [...text.matchAll(/\{\w+\}/g)].map(([p]) => p).sort()
 
 test("the addresses other services and documents link to have a page", () => {
-  for (const page of ["/privacy", "/terms", "/use-restrictions", "/delete"]) assert.ok(isPage(page), page)
+  for (const page of ["/privacy", "/terms", "/use-restrictions", "/verifactu", "/delete"]) assert.ok(isPage(page), page)
   assert.match(read("_redirects"), /^\/abuse \/use-restrictions 301$/m)
   assert.match(read(".well-known/security.txt"), /^Contact: mailto:security@todotik\.com$/m)
 })
@@ -68,6 +69,16 @@ test("a policy says that it is a translation, except in English", () => {
     assert.ok(renderPage("fi", page).includes(`<a href="/en${page}">`), page)
     assert.ok(!renderPage("en", page).includes(english["legal_translation"]!.split("{")[0]!), page)
   }
+})
+
+test("the declaration of compliance is the text that was approved, with its date", () => {
+  // The approval is in todotik-billing, apps/verifactu/declarations/index.ts: its hash is of the text before the date is set.
+  const text = read("assets/verifactu/declaration-1.0.0.txt")
+  const undated = text.replace("Fecha: 30 de diciembre de 2026\n", "Fecha: {FECHA}\n")
+  assert.equal(createHash("sha256").update(undated).digest("hex"), "4f4c289954dc45a16c959a13a542a8f68e2ca90c059bfe23132283de3cd9b24f")
+  const words = (source: string) => source.replaceAll(/<[^>]+>/g, " ").replaceAll(/(^|\s)- /g, " ").replaceAll(/\s+/g, " ").trim()
+  const shown = /<div class="declaration"[^>]*>(.*?)<\/div>/s.exec(renderPage("fi", "/verifactu"))![1]!
+  assert.equal(words(shown), words(text))
 })
 
 test("the files that a style sheet names exist, and every redirect leads to a page", () => {

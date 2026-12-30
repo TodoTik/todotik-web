@@ -1,0 +1,66 @@
+DECLARACIÓN RESPONSABLE DEL SISTEMA INFORMÁTICO DE FACTURACIÓN
+
+1.a) Nombre del sistema informático a que se refiere esta declaración responsable:
+TodoTik VeriFactu
+
+1.b) Código identificador del sistema informático a que se refiere el apartado a) de esta declaración responsable:
+TV
+
+1.c) Identificador completo de la versión concreta del sistema informático a que se refiere esta declaración responsable:
+1.0.0
+
+1.d) Componentes, hardware y software, de que consta el sistema informático a que se refiere esta declaración responsable, junto con una breve descripción de lo que hace dicho sistema informático y de sus principales funcionalidades:
+El sistema expide las facturas y facturas rectificativas de TodoTik, S.L. Recibe de forma automática los datos de cada factura y su documento en PDF, aún no entregado al cliente, de un proveedor externo de facturación (por ejemplo, Stripe). Con ellos genera el registro de facturación y lo encadena con el anterior, incorpora al documento el código QR tributario y la frase «VERI*FACTU», envía el documento así completado al cliente por correo electrónico y remite el registro a la Agencia Estatal de Administración Tributaria. Genera también los registros de anulación que procedan. Avisa de los registros pendientes, rechazados o aceptados con errores, y permite consultar el estado de los registros por número de factura. Facilita a la contabilidad de TodoTik, S.L. una copia de cada documento expedido.
+Antes de la fecha de inicio de su uso, permite probar el proceso con datos de prueba, que no corresponden a operaciones reales, y con el servicio de pruebas de la Agencia Tributaria. Los documentos así obtenidos no son facturas: llevan la indicación «PRUEBA / TEST» en lugar de «VERI*FACTU», y sus registros forman una cadena separada, con otro número de instalación. Esta función termina automáticamente en la fecha de inicio.
+Es únicamente software. Funciona como servicio en la nube, sin instalación en equipos propios. El mismo software se despliega en varias instalaciones, una por cada región de la plataforma TodoTik, aisladas entre sí por diseño. Cada instalación constituye un sistema informático de facturación independiente, con su propio número de instalación, sus propios registros de facturación y su propia cadena, y no tiene acceso a los registros de las demás. Su número de instalación consta en cada registro de facturación que genera, y se compone del identificador de la región y de la fecha y hora de su primera puesta en marcha. Por ser instalaciones de un mismo producto, todas comparten el nombre y el código identificador indicados en los apartados 1.a) y 1.b), y esta declaración es aplicable a cada una de las que utilicen la versión indicada en el apartado 1.c).
+Consta de estos componentes:
+- TodoTik VeriFactu, versión 1.0.0, producido por TodoTik, S.L.: componente principal. Genera, encadena, conserva y remite los registros de facturación, y expide las facturas.
+- TodoTik Document Marking, versión 1.0.0, producido por TodoTik, S.L.: componente integrado en el sistema, que lo utiliza siempre y de forma automática para incorporar el código QR y sus textos al documento en PDF antes de enviarlo al cliente, y para comprobar el resultado. Puede ajustar la posición y el tamaño del contenido de la página para dejar sitio al código. Forma parte de esta versión del sistema, y esta declaración vale también como declaración responsable de este componente, cuya función de código QR tributario no da servicio a ningún otro sistema de facturación.
+Ambos componentes integran bibliotecas de código abierto de terceros, entre ellas zxing-cpp, para generar y leer el código QR, y pikepdf y pypdfium2, para tratar el documento en PDF. TodoTik, S.L. responde de su funcionamiento dentro del sistema.
+El sistema se relaciona, entre otros, con los siguientes servicios, que no forman parte de él y no generan ni modifican registros de facturación:
+- El proveedor externo de facturación, que calcula o recibe los importes de la factura, le asigna su número cuando no lo ha recibido ya de TodoTik Billing, y prepara el documento en PDF. Está configurado para no entregar ese documento al cliente, que recibe únicamente el expedido por este sistema.
+- TodoTik Billing, versión 1.0.0 o posterior, aplicación de TodoTik, S.L., que prepara las facturas de la plataforma TodoTik y da acceso a la página de este sistema y a las facturas expedidas.
+
+1.e) Indicación de si el sistema informático a que se refiere esta declaración responsable se ha producido de tal manera que, a los efectos de cumplir con el Reglamento, solo pueda funcionar exclusivamente como «VERI*FACTU»:
+S - Sí
+
+1.f) Indicación de si el sistema informático a que se refiere esta declaración responsable permite ser usado por varios obligados tributarios o por un mismo usuario para dar soporte a la facturación de varios obligados tributarios:
+N - No
+
+1.g) Tipos de firma utilizados para firmar los registros de facturación y de evento en el caso de que el sistema informático a que se refiere esta declaración responsable no sea utilizado como «VERI*FACTU»:
+Ninguno. El sistema solo puede funcionar como «VERI*FACTU», por lo que no firma electrónicamente los registros de facturación (artículo 16.3 del Reglamento) y no genera registros de evento (artículo 3 de la Orden HAC/1177/2024).
+
+1.h) Razón social de la entidad productora del sistema informático a que se refiere esta declaración responsable:
+TodoTik, S.L., unipersonal
+
+1.i) Número de identificación fiscal (NIF) español de la entidad productora del sistema informático a que se refiere esta declaración responsable:
+B56692643
+
+1.j) Dirección postal completa de contacto de la entidad productora del sistema informático a que se refiere esta declaración responsable:
+Urb. Aloha Gardens, Bloque 11, Oficinas 4-5-6
+Nueva Andalucía
+29660 Marbella (Málaga)
+España
+
+1.k) La entidad productora del sistema informático a que se refiere esta declaración responsable hace constar que dicho sistema informático, en la versión indicada en ella, cumple con lo dispuesto en el artículo 29.2.j) de la Ley 58/2003, de 17 de diciembre, General Tributaria, en el Reglamento que establece los requisitos que deben adoptar los sistemas y programas informáticos o electrónicos que soporten los procesos de facturación de empresarios y profesionales, y la estandarización de formatos de los registros de facturación, aprobado por el Real Decreto 1007/2023, de 5 de diciembre, en la Orden HAC/1177/2024, de 17 de octubre, y en la sede electrónica de la Agencia Estatal de Administración Tributaria para todo aquello que complete las especificaciones de dicha orden.
+
+1.l) Fecha y lugar en los que la entidad productora del sistema informático suscribe esta declaración responsable del mismo:
+Fecha: 30 de diciembre de 2026
+Lugar: Marbella, España
+
+ANEXO
+
+2.a) Otras formas de contacto con la entidad productora del sistema informático a que se refiere esta declaración responsable:
+Correo electrónico: support@todotik.com
+
+2.b) Direcciones de internet de la entidad productora del sistema informático a que se refiere esta declaración responsable:
+https://todotik.com
+
+2.c) Explicación de cómo cumple el sistema informático a que se refiere esta declaración responsable las especificaciones técnicas y funcionales contenidas en la Orden HAC/1177/2024:
+El sistema está diseñado para cumplir los requisitos aplicables a los sistemas «VERI*FACTU», del siguiente modo:
+- Registros (artículos 6.a), 7, 10, 11 y 13): genera cada registro de facturación en el formato publicado por la Agencia Tributaria, con su huella y la referencia del registro anterior. Las correcciones y anulaciones se hacen mediante registros nuevos.
+- Expedición (artículo 9 del Reglamento): genera el registro antes de expedir la factura. Puede retener una factura cuando sus datos o el código QR no superan las comprobaciones, y avisa para que se resuelva.
+- Remisión (artículos 4, 5 y 16): remite los registros de forma automática, con certificado electrónico cualificado y según el control de flujo establecido en la Orden. Si una incidencia impide la remisión, avisa y la reintenta conforme a la Orden.
+- Código QR (artículos 20 y 21): incorpora a la primera página de la factura el código QR y la frase «VERI*FACTU», con las características que fija la Orden.
+- Conservación: los registros y las facturas expedidas se conservan conforme a la normativa aplicable y a la política de conservación de datos de TodoTik.
+- Declaración responsable (artículo 15): esta declaración se muestra en la página del sistema.

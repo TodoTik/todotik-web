@@ -1,0 +1,46 @@
+<main id="main" class="legal">
+  <div class="prose">
+    <h1>{{verifactu_title}}</h1>
+    <p>{{verifactu_intro date="date:2027-01-01"}}</p>
+    <p>{{verifactu_scope}}</p>
+    <nav class="contents" aria-label="{{legal_contents}}">
+      <ul>
+        <li><a href="#check">{{verifactu_check_heading}}</a></li>
+        <li><a href="#example">{{verifactu_example_heading}}</a></li>
+        <li><a href="#data">{{verifactu_data_heading}}</a></li>
+        <li><a href="#declaration">{{verifactu_declaration_heading}}</a></li>
+        <li><a href="#law">{{verifactu_law_heading}}</a></li>
+      </ul>
+    </nav>
+    <h2 id="check">{{verifactu_check_heading}}</h2>
+    <ol>
+      <li>{{verifactu_check_find}}</li>
+      <li>{{verifactu_check_scan host='<bdi dir="ltr">www2.agenciatributaria.gob.es</bdi>'}}</li>
+      <li>{{verifactu_check_compare}}</li>
+    </ol>
+    <p>{{verifactu_check_missing email="mailto:support@todotik.com"}}</p>
+    <h2 id="example">{{verifactu_example_heading}}</h2>
+    <p>{{verifactu_example_text}}</p>
+    <p><a href="/assets/verifactu/example-invoice.pdf"><img class="document" src="/assets/verifactu/example-invoice.webp" width="935" height="1210" loading="lazy" alt="{{verifactu_example_alt}}"></a></p>
+    <ul>
+      <li><a href="/assets/verifactu/example-invoice.pdf">{{verifactu_example_open}}</a></li>
+      <li><a href="{{@example}}">{{verifactu_example_check}}</a></li>
+    </ul>
+    <h2 id="data">{{verifactu_data_heading}}</h2>
+    <p>{{verifactu_data_text privacy="/privacy"}}</p>
+    <h2 id="declaration">{{verifactu_declaration_heading}}</h2>
+    <p>{{verifactu_declaration_intro version='<bdi>1.0.0</bdi>'}}</p>
+    <p><a href="/assets/verifactu/declaration-1.0.0.txt">{{verifactu_declaration_open}}</a></p>
+    <div class="declaration" lang="es" dir="ltr">
+      {{@declaration version="1.0.0"}}
+    </div>
+    <h2 id="law">{{verifactu_law_heading}}</h2>
+    <p>{{verifactu_law_intro}}</p>
+    <ul lang="es" dir="ltr">
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186">Ley 58/2003, General Tributaria, artículo 29.2.j)</a></li>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2023-24840">Real Decreto 1007/2023</a></li>
+      <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-22138">Orden HAC/1177/2024</a></li>
+      <li><a href="https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html">Agencia Tributaria: Sistemas Informáticos de Facturación y VERI*FACTU</a></li>
+    </ul>
+  </div>
+</main>

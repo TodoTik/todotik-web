@@ -9,6 +9,12 @@
 .prose li + li { margin-block-start: .5rem; }
 .prose dt { font-weight: 600; }
 .prose dd { margin: 0 0 1rem; }
+.prose .document { inline-size: 24rem; border: 1px solid var(--border); }
+.declaration { margin-block-start: 1.5rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: .9375rem; }
+.declaration h3 { margin-block-start: 1.5rem; font-size: 1.0625rem; }
+.declaration h3:first-child { margin-block-start: 0; }
+.declaration h4 { margin: 1.5rem 0 0; font-weight: 600; line-height: 1.5; }
+.declaration p { margin-block: .5rem 0; }
 .contents { margin-block-start: 2rem; padding-block: .5rem; border-block: 1px solid var(--border); }
 .contents ul { list-style: none; margin: 0; padding: 0; }
 .contents li + li { margin: 0; }

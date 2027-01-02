@@ -48,20 +48,19 @@ ready.
   If more work turns up, return it to draft first.
 - **The whole suite runs for a change** to the site: it takes seconds.  If it
   becomes slow, select the tests that the change reaches (`TEST-SELECT`).
-- **Test locally instead of in CI** (`CI-LIGHT-ONLY`).  A test that passed
-  locally is not run again in CI for the same content: its test report is the
-  evidence.  Add a test to CI only where a local report cannot serve.
-- **Attach the test report** (`QA-LOCAL-REPORT`).  Before you mark the pull
-  request ready, run the tests your change reaches and attach their report, so
-  that the check before the merge can verify that they passed:
-  `todotik-ops/scripts/local_checks.py run --ready` does all of it.  When you are
-  authorized to merge, use `local_checks.py merge <number>`, not `gh pr merge`.
+- **Tests: small, local, once** (`TEST-COST-MINIMUM`, `TEST-RUN-ONCE`).  Each
+  test runs at the smallest setting that can still show its fault, and once for
+  its content.  Run the tests your change reaches with
+  `todotik-ops/scripts/local_checks.py run --ready`: it attaches their report
+  and marks the pull request ready, and CI does not run them again
+  (`QA-LOCAL-REPORT`).  Add a test to CI only where a local report cannot serve.
+  When you are authorized to merge, use `local_checks.py merge <number>`, not
+  `gh pr merge`.
 - **A pull request from a fork** is checked by CI.  Read its code before you run
   any of it on the workstation.
-- **Keep CI fast and cheap** (`QA-CI-LIMIT`).  A test job has 1 minute for its
-  setup and 6 minutes for its tests, 7 in all.  If your run goes over, your work
-  is not done: make the tests or the setup efficient, or move the slowest tests
-  to local runs, and push the result.  Until then, add no test to that pipeline.
+- **A CI run over its limits means the work is not done** (`QA-CI-LIMIT`,
+  todotik-ops `docs/qa-policy.md`).  Make the tests or the setup cheaper, or
+  move the slowest tests to local runs.
 - **List a new workflow** that checks pull requests in
   `return-to-draft.yml`.
 - **Add no schedule.**  Scheduled work is a job of todotik-ops' dispatcher, and

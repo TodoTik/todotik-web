@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { test } from "node:test"
-import { catalogue, FILES, outputPath, renderPage } from "../scripts/build.ts"
+import { catalogue, DECLARATION, FILES, outputPath, renderPage } from "../scripts/build.ts"
 import { LOCALES } from "../src/locale.ts"
 import { isPage, PAGES, type Page } from "../src/pages.ts"
 
@@ -73,12 +73,13 @@ test("a policy says that it is a translation, except in English", () => {
 
 test("the declaration of compliance is the text that was approved, with its date", () => {
   // The approval is in todotik-billing, apps/verifactu/declarations/index.ts: its hash is of the text before the date is set.
-  const text = read("assets/verifactu/declaration-1.0.0.txt")
-  const undated = text.replace("Fecha: 30 de diciembre de 2026\n", "Fecha: {FECHA}\n")
-  assert.equal(createHash("sha256").update(undated).digest("hex"), "4f4c289954dc45a16c959a13a542a8f68e2ca90c059bfe23132283de3cd9b24f")
+  const text = read(`assets/verifactu/declaration-${DECLARATION}.txt`)
+  const undated = text.replace("Fecha: 2 de enero de 2027\n", "Fecha: {FECHA}\n")
+  assert.equal(createHash("sha256").update(undated).digest("hex"), "a5081d1f772af788d5b963a92f38624349430892aff8720c9c03d847cefbc227")
   const words = (source: string) => source.replaceAll(/<[^>]+>/g, " ").replaceAll(/(^|\s)- /g, " ").replaceAll(/\s+/g, " ").trim()
-  const shown = /<div class="declaration"[^>]*>(.*?)<\/div>/s.exec(renderPage("fi", "/verifactu"))![1]!
-  assert.equal(words(shown), words(text))
+  const page = renderPage("fi", "/verifactu")
+  assert.equal(words(/<div class="declaration"[^>]*>(.*?)<\/div>/s.exec(page)![1]!), words(text))
+  assert.ok(text.includes(`\n${DECLARATION}\n`) && page.includes(`<bdi>${DECLARATION}</bdi>`) && page.includes(`href="/assets/verifactu/declaration-${DECLARATION}.txt"`))
 })
 
 test("the files that a style sheet names exist, and every redirect leads to a page", () => {

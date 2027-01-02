@@ -1,12 +1,14 @@
 # Changelog: `todotik-web` v0
 
-## 0.3.1-0 [Unreleased]
+## [0.3.1] - 2027-01-02
 
 ### Changed
 
 - The VERI*FACTU page shows the declaration of compliance of TodoTik VeriFactu
   1.0.1, in place of that of 1.0.0, which is no longer published here.
 - Deployment: Release tag `todotik-web-0.3.1`. No other configuration changes.
+
+Release: todotik-web-0.3.1
 
 ## [0.3.0] - 2026-12-30
 
@@ -150,7 +152,8 @@ Release: todotik-web-0.1.1
 
 Release: todotik-web-0.1.0
 
-[Unreleased]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.3.0...HEAD
+[Unreleased]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.3.1...HEAD
+[0.3.1]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.3.0...todotik-web-0.3.1
 [0.3.0]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.2.5...todotik-web-0.3.0
 [0.2.5]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.2.4...todotik-web-0.2.5
 [0.2.4]: https://github.com/TodoTik/todotik-web/compare/todotik-web-0.2.3...todotik-web-0.2.4

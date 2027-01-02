@@ -1,7 +1,7 @@
 // Builds the site into dist/: every page of src/pages.ts in every locale, from
 // the templates in pages/ and the catalogues in locales/, and the files that
 // are published as they are.  docs/localisation.md says how templates work.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname } from "node:path"
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "../src/locale.ts"
 import { isPage, NOT_FOUND, PAGES, type Page } from "../src/pages.ts"
@@ -42,13 +42,20 @@ const LANGUAGES = LOCALES.map((locale) => ({ locale, name: languageName(locale) 
 const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")
 
+/** The version of TodoTik VeriFactu whose declaration is published: its one file's name states it. */
+export const DECLARATION = (() => {
+  const files = readdirSync(new URL("assets/verifactu/", root)).filter((file) => file.startsWith("declaration-"))
+  const version = /^declaration-(\d+\.\d+\.\d+)\.txt$/.exec(files[0] ?? "")?.[1]
+  if (files.length !== 1 || !version) throw new Error(`assets/verifactu needs one declaration-<version>.txt, and has: ${files.join(", ") || "none"}`)
+  return version
+})()
+
 /**
- * The declaration of a version of TodoTik VeriFactu, as it was signed: each of its
- * numbered points, with what is declared under it.  test/pages.test.ts holds the file
- * to the text that was approved.
+ * The declaration, as it was signed: each of its numbered points, with what is declared
+ * under it.  test/pages.test.ts holds the file to the text that was approved.
  */
-function declaration(version: string): string {
-  const blocks = read(`assets/verifactu/declaration-${version}.txt`).trim().split(/\n\n+/)
+function declaration(): string {
+  const blocks = read(`assets/verifactu/declaration-${DECLARATION}.txt`).trim().split(/\n\n+/)
   return blocks.map((block) => {
     const lines = block.split("\n").map(escape)
     if (!/^\d\.[a-z]\) /.test(lines[0]!)) return `<h3>${lines.join("<br>")}</h3>`
@@ -108,7 +115,8 @@ export function renderPage(locale: Locale, page: Page | null): string {
       locale === DEFAULT_LOCALE ? "" : `<p>{{legal_translation original="/${DEFAULT_LOCALE}${page}"}}</p>`,
     region: ({ code }) => new Intl.DisplayNames([tag], { type: "region" }).of(code!)!,
     number: ({ value }) => number(value!),
-    declaration: ({ version }) => declaration(version!),
+    declaration,
+    declaration_version: () => DECLARATION,
     example: () => escape(EXAMPLE),
   }
 
@@ -127,7 +135,7 @@ export function renderPage(locale: Locale, page: Page | null): string {
       }
       let string = text(key)
       for (const [arg, value] of Object.entries(args)) {
-        const parts: [string, string][] = value.startsWith("<") ? [[`{${arg}}`, value]]
+        const parts: [string, string][] = value.startsWith("<") ? [[`{${arg}}`, fill(value)]]
           : value.startsWith("number:") ? [[`{${arg}}`, number(value.slice(7))]]
           : value.startsWith("date:") ? [[`{${arg}}`, date(value.slice(5))]]
           : [[`{${arg}_start}`, `<a href="${value}">`], [`{${arg}_end}`, "</a>"]]

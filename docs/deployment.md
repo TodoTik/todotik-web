@@ -63,8 +63,10 @@ template.
 - **The declaration of compliance**, `assets/verifactu/declaration-<version>.txt`, is the
   text of that version of TodoTik VeriFactu as it was approved, with its date
   (`todotik-billing`, `apps/verifactu/declarations/`). It stays in Spanish. A test holds
-  it to the approved text. When a new version goes live, publish its declaration here and
-  keep the earlier ones.
+  it to the approved text. When a new version goes live, replace the file with that
+  version's, and the date and hash in the test. The page takes the version from the
+  file's name, so no cache holds the earlier text. Only the current declaration is
+  published: `todotik-billing` keeps every version's, and the software shows them.
 - **The example invoice** comes from the test mode of `todotik.dev`. The page links to
   its record on the tax agency's test site (`EXAMPLE` in `scripts/build.ts`). If the
   agency clears that record, the link finds nothing.

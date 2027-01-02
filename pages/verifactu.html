@@ -29,10 +29,10 @@
     <h2 id="data">{{verifactu_data_heading}}</h2>
     <p>{{verifactu_data_text privacy="/privacy"}}</p>
     <h2 id="declaration">{{verifactu_declaration_heading}}</h2>
-    <p>{{verifactu_declaration_intro version='<bdi>1.0.0</bdi>'}}</p>
-    <p><a href="/assets/verifactu/declaration-1.0.0.txt">{{verifactu_declaration_open}}</a></p>
+    <p>{{verifactu_declaration_intro version='<bdi>{{@declaration_version}}</bdi>'}}</p>
+    <p><a href="/assets/verifactu/declaration-{{@declaration_version}}.txt">{{verifactu_declaration_open}}</a></p>
     <div class="declaration" lang="es" dir="ltr">
-      {{@declaration version="1.0.0"}}
+      {{@declaration}}
     </div>
     <h2 id="law">{{verifactu_law_heading}}</h2>
     <p>{{verifactu_law_intro}}</p>

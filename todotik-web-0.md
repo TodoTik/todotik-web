@@ -1,5 +1,13 @@
 # Changelog: `todotik-web` v0
 
+## 0.3.1-0 [Unreleased]
+
+### Changed
+
+- The VERI*FACTU page shows the declaration of compliance of TodoTik VeriFactu
+  1.0.1, in place of that of 1.0.0, which is no longer published here.
+- Deployment: Release tag `todotik-web-0.3.1`. No other configuration changes.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added
